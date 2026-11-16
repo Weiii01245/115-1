@@ -1,0 +1,354 @@
+
+/* 1. 變數與基礎 */
+:root {
+  --wx-night: #1B2430;
+  --ink: #1B2430;
+  --wx-seat: #3C4A5E;
+  --wx-seat-hi: #55657C;
+  --wx-frame: #C9CFD6;
+  --wx-rail: #F2B21B;
+  --sky: #DCEBF4;
+  --bldg: #9FB4C7;
+  --bldg-far: #C3D3E0;
+  --road: #5E6B7A;
+  --wx-ink: #F7FAFC;
+  --wx-sky: var(--sky);
+  --wx-bldg: var(--bldg);
+  --wx-bldg-far: var(--bldg-far);
+  --wx-road: var(--road);
+  --wx-hud: #7FE3FF;
+  --wx-alert: #FF7A6E;
+}
+@property --sky { syntax: "<color>"; inherits: true; initial-value: #DCEBF4 }
+@property --bldg { syntax: "<color>"; inherits: true; initial-value: #9FB4C7 }
+@property --bldg-far { syntax: "<color>"; inherits: true; initial-value: #C3D3E0 }
+@property --road { syntax: "<color>"; inherits: true; initial-value: #5E6B7A }
+* { box-sizing: border-box }
+html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif }
+.wx-text { fill: var(--wx-ink); paint-order: stroke fill; stroke: var(--wx-night); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; font-size: 18px; letter-spacing: .03em; line-height: 1.45 }
+.wx-small { font-size: 15px }
+.wx-title { font-weight: 700; font-size: 22px }
+.wx-panel { fill: var(--wx-night); opacity: .55; pointer-events: none }
+.wx-line { fill: var(--wx-hud) }
+
+/* 2. 版面與車窗框架 */
+#wx-landing { height: 100vh; height: 100svh; min-height: 480px; overflow: hidden }
+.wx-route { height: 100vh; height: 100svh; overflow: hidden }
+.wx-route[hidden] { display: none !important }
+#experience.wx { position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: var(--wx-night); display: grid; place-items: center; outline: none }
+.wx-svg { display: block; width: 100%; height: 100%; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif }
+.wx-window-scene { overflow: hidden; pointer-events: none }
+.wx-window { cursor: pointer }
+.wx-window:focus { outline: none }
+.wx-window:focus .wx-focus { opacity: 1 }
+.wx-focus { opacity: 0 }
+.wx-hit { pointer-events: all }
+.wx-mob { display: none }
+.wx-main { transition: opacity .2s ease }
+.wx-back-home { position: absolute; top: 16px; left: 20px; z-index: 5; color: var(--wx-ink); font-size: 15px; letter-spacing: .04em; text-decoration: none; padding: 8px 10px }
+.wx-back-home:hover { text-decoration: underline; text-underline-offset: 4px }
+
+/* 3. 街景與動畫 */
+.wx-outside, .wx-tint, .wx-glass-copy { pointer-events: none }
+.wx-plane { transform-box: fill-box; transform-origin: center; animation: wx-float 3.6s ease-in-out infinite alternate }
+@keyframes wx-float { from { transform: translateY(-6px) } to { transform: translateY(6px) } }
+
+/* 4. 玻璃上的標記與角標 */
+#wx-glass-tint { pointer-events: none }
+.wx-marker-frame { fill: none; stroke: var(--wx-hud); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke-opacity .2s, filter .2s }
+.wx-marker-highlight .wx-marker-frame { filter: drop-shadow(0 0 2px var(--wx-theme-color)) }
+.wx-marker-caption { display: none; fill: var(--wx-ink); font-size: 10px; stroke: var(--wx-night); stroke-width: 3; paint-order: stroke fill; filter: url(#wx-text-glow) }
+.wx-focus-active .wx-marker-caption { display: block }
+.wx-marker-voice { display: none; overflow: visible }
+.wx-focus-active .wx-marker-voice { display: block }
+.wx-marker-voice line { stroke: var(--wx-ink); stroke-width: 1.6; stroke-linecap: round; filter: url(#wx-text-glow); animation: wx-voice-pulse .7s ease-in-out infinite alternate }
+.wx-marker-voice line:nth-child(2) { animation-delay: .18s }
+.wx-marker-voice line:nth-child(3) { animation-delay: .34s }
+@keyframes wx-voice-pulse { from { opacity: .35; transform: scaleY(.45) } to { opacity: 1; transform: scaleY(1) } }
+#wx-marker-layer .wx-fade { transition: opacity .4s ease, transform .4s ease }
+#wx-focus-description { display: none }
+.wx-text, #wx-marker-layer text {
+  color: #1f2a37;
+  fill: #1f2a37;
+  text-shadow: 0 0 2px rgba(255,255,255,.9), 0 0 8px rgba(255,255,255,.6);
+  stroke: none;
+  filter: none;
+}
+
+/* 5. HUD（速度、語言、主題、時段） */
+.wx-hud-text { fill: var(--wx-seat); font-size: 16px; letter-spacing: .04em; font-variant-numeric: tabular-nums; filter: url(#wx-text-glow) }
+.wx-hud-small { fill: var(--wx-seat); font-size: 14px; letter-spacing: .04em; filter: url(#wx-text-glow) }
+.wx-hud-text, .wx-hud-small, .wx-theme-option text, .wx-time-option text { paint-order: stroke fill; stroke: var(--wx-night); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round }
+.wx-light-text { fill: var(--wx-frame) !important }
+.wx-fade { opacity: 0; transform: translateY(3px); transition: opacity .3s ease, transform .3s ease }
+.wx-fade.wx-show { opacity: 1; transform: translateY(0) }
+.wx-lang-option { cursor: pointer }
+.wx-lang-option rect { fill: transparent }
+.wx-lang-option text { fill: var(--wx-seat); font-size: 14px; letter-spacing: .04em; filter: url(#wx-text-glow) }
+.wx-lang-option.wx-selected rect { fill: transparent }
+.wx-lang-option.wx-selected text { text-decoration: underline; text-underline-offset: 4px }
+.wx-lang-menu { opacity: 0; pointer-events: none; transition: opacity .2s }
+.wx-lang-menu.wx-open { opacity: 1; pointer-events: auto }
+.wx-open-alert { fill: var(--wx-alert); font-size: 16px; letter-spacing: .04em; filter: url(#wx-alert-glow); opacity: 0; transform: translateY(3px); transition: opacity .3s, transform .3s }
+.wx-open-alert.wx-show { opacity: 1; transform: translateY(0); animation: wx-alert-breathe 1s ease-in-out infinite alternate }
+#wx-status { transition: opacity .3s, transform .3s }
+#wx-language-menu:not(.wx-show) { pointer-events: none }
+.wx-theme-option { cursor: pointer }
+.wx-theme-option > rect:first-child { fill: rgba(255,255,255,.35); opacity: 1; stroke: rgba(255,255,255,.6); stroke-width: 1; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px) }
+.wx-theme-option text { fill: var(--wx-ink); font-size: 14px; letter-spacing: .04em; filter: url(#wx-text-glow) }
+.wx-theme-option .wx-theme-selected-line { opacity: 0; fill: var(--wx-theme-color) }
+.wx-theme-option.wx-selected .wx-theme-selected-line { opacity: 1 }
+#experience:has(.wx-theme-option[data-theme="heritage"].wx-selected) { --wx-theme-color: #E6A62F }
+#experience:has(.wx-theme-option[data-theme="food"].wx-selected) { --wx-theme-color: #FF8C52 }
+#experience:has(.wx-theme-option[data-theme="photo"].wx-selected) { --wx-theme-color: #63D7F3 }
+#experience { transition: --sky 600ms ease, --bldg 600ms ease, --bldg-far 600ms ease, --road 600ms ease }
+.wx-time-evening { --sky: #F2C49B; --bldg: #6B5A73; --bldg-far: #B08A96; --road: #3E3A4A; --wx-sky: var(--sky); --wx-bldg: var(--bldg); --wx-bldg-far: var(--bldg-far); --wx-road: var(--road) }
+.wx-time-rain { --sky: #B9C3CC; --bldg: #7A8793; --bldg-far: #A2AEB8; --road: #4C5560; --wx-sky: var(--sky); --wx-bldg: var(--bldg); --wx-bldg-far: var(--bldg-far); --wx-road: var(--road) }
+.wx-time-option { cursor: pointer }
+.wx-time-option > rect:first-child { fill: rgba(255,255,255,.35); opacity: 1; stroke: rgba(255,255,255,.6); stroke-width: 1; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px) }
+.wx-time-option text { fill: var(--wx-ink); font-size: 11px; letter-spacing: .02em; filter: url(#wx-text-glow) }
+.wx-time-option.wx-selected > rect:first-child { stroke: rgba(255,255,255,.6); stroke-width: 1 }
+.wx-time-option .wx-time-selected-line { opacity: 0; fill: var(--wx-theme-color) }
+.wx-time-option.wx-selected .wx-time-selected-line { opacity: 1 }
+.wx-time-option.wx-selected text { text-decoration: none }
+#wx-rain { opacity: 0; pointer-events: none; transition: opacity .2s }
+#experience.wx-time-rain #wx-rain { opacity: 1 }
+#experience.wx-memory-mode #wx-rain, #experience:has(#wx-qa-answer.wx-qa-open) #wx-rain { opacity: 0 }
+.wx-rain-drop line { stroke: #fff; stroke-opacity: .25; stroke-width: 2; stroke-linecap: round }
+.wx-weather-advice { display: none }
+#experience.wx-time-rain .wx-weather-advice { display: inline }
+.wx-hud-text, .wx-hud-small, .wx-lang-option text, .wx-theme-option text, .wx-time-option text, .wx-open-alert {
+  color: #1f2a37;
+  fill: #1f2a37;
+  text-shadow: 0 0 2px rgba(255,255,255,.9), 0 0 8px rgba(255,255,255,.6);
+  stroke: none;
+  filter: none;
+}
+@keyframes wx-alert-breathe { from { opacity: .6 } to { opacity: 1 } }
+
+/* 6. 回答區與狀態列 */
+#wx-qa-ui { pointer-events: none }
+#wx-qa-entry, #wx-qa-questions { pointer-events: auto; cursor: pointer }
+#wx-qa-entry { opacity: 0; transition: opacity .2s }
+#wx-qa-entry.wx-qa-ready { opacity: 1 }
+#wx-qa-entry rect, #wx-qa-questions rect { fill: var(--wx-night); fill-opacity: .9; stroke: var(--wx-hud); stroke-width: 1 }
+#wx-qa-entry text, #wx-qa-questions text { fill: var(--wx-ink); font-size: 9px; filter: url(#wx-text-glow) }
+#wx-qa-questions:not(.wx-qa-open) { visibility: hidden }
+#wx-qa-questions { opacity: 0; pointer-events: none; transition: opacity .18s }
+#wx-qa-questions.wx-qa-open { opacity: 1; pointer-events: auto }
+#wx-qa-answer { display: none; opacity: 0; pointer-events: none; transition: opacity .18s }
+#wx-qa-answer.wx-qa-open { display: inline; opacity: 1 }
+#wx-qa-answer-bg { fill: rgba(255,255,255,.4); stroke: var(--wx-hud); stroke-width: 1; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px) }
+#wx-qa-ui text {
+  color: #1f2a37;
+  fill: #1f2a37;
+  text-shadow: 0 0 2px rgba(255,255,255,.9), 0 0 8px rgba(255,255,255,.6);
+  stroke: none;
+  filter: none;
+}
+#wx-qa-answer text { font-size: 11px }
+#wx-qa-source { font-size: 9px; opacity: .8 }
+#wx-bottom-status-bg {
+  fill: rgba(255,255,255,.4);
+  stroke: rgba(255,255,255,.6);
+  stroke-width: 1;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+#experience.wx-memory-mode #wx-marker-layer, #experience.wx-memory-mode #wx-focus-description, #experience.wx-memory-mode #wx-qa-ui { visibility: hidden !important; pointer-events: none !important }
+#experience.wx-memory-mode #wx-open-alert, #experience.wx-memory-mode #wx-next, #experience.wx-memory-mode #wx-transfer, #experience.wx-memory-mode #wx-progress, #experience.wx-memory-mode #wx-wheel-hint, #experience.wx-memory-mode #wx-bottom-status-bg { visibility: hidden !important }
+#wx-debug-frames { pointer-events: none; display: none }
+#wx-debug-frames rect { fill: none; stroke: #ff3030; stroke-width: 1.5; vector-effect: non-scaling-stroke }
+.wx-debug-text #wx-debug-frames { display: block }
+
+/* 7. 其他畫面（記憶卡片、飛行模式） */
+.wx-game-art { opacity: 1; pointer-events: auto }
+.wx-game-message { opacity: 0 }
+.wx-game-message.wx-visible { opacity: 1 }
+.wx-blink { animation: wx-flash .1s steps(1) 1 }
+@keyframes wx-flash { 50% { opacity: .4 } }
+#wx-memory-screen { opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .55s cubic-bezier(.2,.8,.2,1); transform: translateX(460px) }
+#wx-memory-screen.wx-memory-visible { opacity: 1; pointer-events: auto; transform: translateX(0) }
+#wx-memory-screen .wx-memory-title { fill: var(--wx-ink); font-size: 17px; font-weight: 700 }
+#wx-memory-screen .wx-memory-copy { fill: var(--wx-ink); font-size: 12px }
+#wx-memory-screen .wx-memory-time { fill: var(--wx-hud); font-size: 10px }
+#wx-memory-screen .wx-memory-heading { fill: var(--wx-ink); font-size: 18px; font-weight: 700 }
+#wx-memory-screen .wx-memory-action rect { fill: var(--wx-night); stroke: var(--wx-hud); stroke-width: 1 }
+#wx-memory-screen .wx-memory-action text { fill: var(--wx-ink); font-size: 12px }
+#wx-memory-screen .wx-memory-action.wx-memory-flash rect { animation: wx-memory-flash .24s ease-out }
+@keyframes wx-memory-flash { 50% { stroke: var(--wx-ink); stroke-width: 3 } }
+
+/* 8. 響應式與 reduced-motion */
+@media (max-width: 899px) {
+  #experience.wx { height: 70vh; height: 70svh; min-height: 0; overflow: visible }
+  .wx-svg { display: none }
+  .wx-mobile { display: block; width: 100%; height: auto }
+  .wx-mobile .wx-window { cursor: pointer }
+  .wx-mobile .wx-pane { height: 100svh; min-height: 620px; display: block }
+  .wx-mobile .wx-pane:nth-child(2) { height: 100svh }
+  .wx-mobile .wx-pane > svg { display: block; width: 100%; height: 100%; background: var(--wx-night) }
+  .wx-desktop { display: none }
+  .wx-lang-mobile { position: absolute; top: 12px; right: 12px; z-index: 2; color: var(--wx-ink); font-size: 14px }
+  .wx-language-mobile { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 8px 12px; background: var(--wx-night); z-index: 3 }
+  .wx-mob { display: block }
+  #wx-landing { height: auto; min-height: 0; overflow: visible }
+  .wx-route .wx-svg { display: block }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wx-plane { animation: none }
+  .wx-open-alert.wx-show { animation: none; opacity: 1 }
+  .wx-fade { transition: none }
+}
+
+/* 9. 待確認未使用 */
+.wx-icon { pointer-events: none }
+.wx-cut { fill: none }
+.wx-focus-copy { paint-order: stroke fill; stroke: var(--wx-night); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round }
+.wx-hover-slow { --wx-motion: 1 }
+.wx-scene { transition: opacity .2s ease; opacity: 0; pointer-events: none }
+.wx-scene.wx-active { opacity: 1; pointer-events: auto }
+.wx-warning-line { fill: var(--wx-alert) }
+.wx-old-photo { opacity: 0; pointer-events: none; transition: opacity .4s ease }
+.wx-old-photo.wx-photo-visible { opacity: .55 }
+@media (max-width: 899px) {
+  #experience.wx-scene-mode { height: 100svh; min-height: 480px; overflow: hidden }
+  #experience.wx-scene-mode .wx-svg { display: block; width: 100%; height: 100% }
+  #experience.wx-scene-mode .wx-mobile, #experience.wx-scene-mode .wx-language-mobile { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wx-scrolling { animation: none !important }
+}
+
+#wx-video-layer { display: none; pointer-events: none }
+body.video-mode #wx-guide-svg > #wx-outside { display: none }
+body.video-mode #wx-video-layer { display: block }
+#streetVideo { display: block; width: 100%; height: 100%; object-fit: cover }
+body.video-mode #wx-guide-svg { isolation: isolate }
+body.video-mode #wx-guide-svg text {
+  fill: #b6ff00 !important;
+  stroke: #102019;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  text-shadow: none;
+}
+body.video-mode .wx-time-evening #streetVideo { filter: sepia(.24) brightness(.85) }
+body.video-mode .wx-time-rain #streetVideo { filter: saturate(.65) brightness(.85) }
+body.video-mode #wx-qa-entry:not(.wx-qa-ready) { visibility: hidden }
+.wx-memory-mode #wx-video-toggle { display: none }
+
+/* HUD readability and preferred local Glow Sans TC font */
+@font-face {
+  font-family: "Glow Sans TC";
+  src: url("./assets/fonts/GlowSansTC-Normal-Regular.otf") format("opentype"), local("GlowSansTC-Normal-Regular"), local("Glow Sans TC Normal Regular");
+  font-style: normal;
+  font-weight: 400;
+}
+html, body, .wx-svg {
+  font-family: "Glow Sans TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+#experience {
+  --ink: #1f2a3a;
+}
+#experience.wx-time-evening {
+  --ink: #33200f;
+}
+#experience, #wx-guide-svg * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+#experience #wx-status,
+#experience #wx-marker-layer text,
+#experience #wx-memory-screen text {
+  color: var(--ink);
+  fill: currentColor;
+  filter: none;
+  text-shadow: 0 0 2px var(--wx-sky), 0 0 6px color-mix(in srgb, var(--wx-sky) 60%, transparent);
+}
+#experience #wx-status { font-weight: 500 }
+#experience #wx-status { opacity: 1 }
+#experience #wx-marker-layer .wx-marker-passed.wx-show { opacity: .45 }
+#experience .wx-marker-frame {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 6px var(--ink));
+}
+#wx-video-toggle {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 5;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 4px;
+  background: rgba(255,255,255,.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--wx-ink);
+  cursor: pointer;
+}
+#wx-video-debug {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  z-index: 5;
+  color: var(--wx-ink);
+  pointer-events: none;
+}
+#wx-landing .window-hint {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.window-hint rect { fill: rgba(20,30,45,.55) }
+.window-hint text { fill: white; text-anchor: middle; dominant-baseline: middle; font-size: 28px; font-weight: 700 }
+.window-hint .window-hint-subtitle { font-size: 18px; font-weight: 400 }
+#wx-landing .wx-window:hover > .window-hint,
+#wx-landing :where(.wx-pane) .wx-window:hover + .window-hint,
+#wx-landing a.window-hint:is(:hover, :focus) { opacity: 1 }
+#wx-landing a.window-hint { pointer-events: auto; cursor: pointer }
+#wx-landing :is(.wx-window, .wx-pane).window-hint-dismissed .window-hint { opacity: 0 }
+@media (hover: none) {
+  #wx-landing .window-hint,
+  #wx-landing .wx-window:hover > .window-hint,
+  #wx-landing :where(.wx-pane) .wx-window:hover + .window-hint,
+  #wx-landing a.window-hint:is(:hover, :focus) { opacity: .85 }
+}
+
+body.wx-flight-open { overflow: hidden }
+#wx-game-section { position: fixed; inset: 0; height: auto; z-index: 10; background: var(--wx-night); touch-action: none }
+#wx-game-back { position: absolute; top: 16px; left: 20px; z-index: 1; padding: 8px 12px; border: 1px solid var(--wx-frame); border-radius: 4px; background: var(--wx-night); color: var(--wx-ink); font: inherit; cursor: pointer }
+
+.wx-deck-backdrop, .wx-deck-zoom { position: fixed; z-index: 20 }
+.wx-deck-backdrop { inset: 0 }
+.wx-deck-zoom { z-index: 21; background: var(--wx-night); pointer-events: none }
+#wx-deck-mobile { cursor: pointer }
+#wx-landing [data-window="2"]:focus-visible,
+#wx-deck-mobile:focus-visible { outline: 2px solid var(--wx-hud); outline-offset: 2px }
+
+.wx-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #0f1620;
+  animation: wx-opening-reveal 1.3s linear both;
+}
+.wx-opening-logo {
+  width: min(70vw, 540px);
+  height: auto;
+  animation: wx-opening-logo 1.3s linear both;
+}
+@keyframes wx-opening-logo {
+  0% { transform: scale(.6); opacity: 0; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1) }
+  38.461538% { transform: scale(1.08); opacity: 1; animation-timing-function: ease-out }
+  53.846154% { transform: scale(1); opacity: 1 }
+  100% { transform: scale(1.6); opacity: 0 }
+}
+@keyframes wx-opening-reveal {
+  0%, 53.846154% { background-color: #0f1620 }
+  100% { background-color: transparent }
+}
