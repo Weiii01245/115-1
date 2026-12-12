@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>窗知｜大稻埕行程展示</title>
+  <link rel="stylesheet" href="assets/dadaocheng-demo.css">
+  <script src="assets/dadaocheng-demo.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="back" type="button" data-i18n="back">← 回到車廂</button>
+    <div class="brand"><strong>窗知 <span>ClearCue</span></strong><small data-i18n="title">大稻埕・車窗旅程</small></div>
+    <div class="top-actions">
+      <button id="open-phone" type="button"><span data-i18n="phone">手機推播預覽</span> <span id="phone-count">0</span></button>
+      <button id="open-review" type="button" data-i18n="review">旅程回顧</button>
+      <button id="open-saved" type="button"><span data-i18n="saved">我的收藏</span> <span id="saved-count">0</span></button>
+      <label class="sr-only" for="language">Language</label>
+      <select id="language" aria-label="Language"><option value="zh">繁中</option><option value="en">English</option><option value="ja">日本語</option></select>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="journey" aria-label="街景與進度">
+      <div class="journey-heading">
+        <div><p class="eyebrow" data-i18n="route">大稻埕主題旅程</p><h1 id="scene-title"></h1></div>
+        <span class="mode-badge" id="mode-label"></span>
+      </div>
+      <div class="window-scene" id="scene">
+        <svg id="scenery" viewBox="0 150 1200 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="大稻埕模擬街景">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8d4eb"/><stop offset="1" stop-color="#eef4ef"/></linearGradient>
+            <linearGradient id="river" x2="0" y2="1"><stop stop-color="#88bacb"/><stop offset="1" stop-color="#4b849b"/></linearGradient>
+          </defs>
+          <rect width="1200" height="600" fill="url(#sky)"/>
+          <circle id="sun" cx="950" cy="155" r="54" fill="#ffe6a4" opacity=".85"/>
+          <g id="far-buildings"></g>
+          <g id="street-scenes"></g>
+          <rect y="502" width="1200" height="98" fill="#142218"/>
+          <path d="M0 546H1200" stroke="#87a889" stroke-width="2"/>
+          <path d="M0 579H1200" stroke="#e3eed6" stroke-width="5" stroke-dasharray="75 65" opacity=".7"/>
+          <g id="street-lamps" fill="#8da694"></g>
+        </svg>
+        <video id="route-video" hidden playsinline muted preload="metadata"></video>
+        <div class="scene-caption"><span id="phase"></span><strong id="scene-marker"></strong><small id="scene-note"></small></div>
+        <div class="arrived" id="arrived" hidden><strong data-i18n="arrived">本趟旅程已抵達終點</strong><button type="button" id="arrival-review" data-i18n="review">旅程回顧</button><button type="button" id="again" data-i18n="again">再搭一次</button></div>
+      </div>
+      <div class="transport">
+        <button type="button" id="play" class="primary"></button>
+        <button type="button" id="previous" data-i18n="previous">上一段</button>
+        <button type="button" id="next" data-i18n="next">下一段</button>
+        <output id="clock"></output>
+        <label class="file-button"><span data-i18n="import">匯入實拍影片</span><input id="video-file" type="file" accept="video/*"></label>
+        <button id="simulation" type="button" hidden data-i18n="simulation">返回模擬街景</button>
+      </div>
+      <section class="progress-control" aria-label="可變電阻模擬控制">
+        <div class="dial-wrap">
+          <div id="dial" class="dial" tabindex="0" role="slider" aria-label="模擬可變電阻" aria-valuemin="0" aria-valuemax="1023" aria-valuenow="0"><span></span></div>
+          <span class="dial-label" data-i18n="dial">模擬旋鈕</span>
+        </div>
+        <div class="timeline">
+          <div class="timeline-label"><label for="progress" data-i18n="progress">轉動旋鈕，探索每一段街景</label><output id="percentage">0%</output></div>
+          <input id="progress" type="range" min="0" max="1023" step="1" value="0">
+          <div id="stop-buttons" class="stop-buttons"></div>
+          <p class="control-note" data-i18n="controls">滑桿與旋鈕連動。方向鍵微調，Home／End 跳至起點／終點。</p>
+        </div>
+      </section>
+      <p class="route-note" id="route-note"></p>
+      <p id="notice" role="status"></p>
+    </section>
+    <aside class="sidebar">
+      <section class="destination">
+        <span class="eyebrow" data-i18n="destination">本趟終點</span><h2 id="destination-name"></h2>
+        <p id="remaining"></p><div class="meter"><span id="meter-fill"></span></div>
+        <p id="next-stop"></p>
+        <details class="route-map"><summary data-i18n="map">旅程示意圖</summary><svg id="route-map" viewBox="0 0 300 180" role="group" aria-label="旅程示意圖"></svg><small data-i18n="mapNote">依展示順序排列，點景點跳轉。</small></details>
+      </section>
+      <section class="introduction">
+        <span class="eyebrow" id="intro-phase"></span><h2 id="intro-name"></h2><p id="intro-copy"></p>
+        <div class="action-row">
+          <button id="voice" type="button" class="primary"></button><button id="save" type="button"></button>
+        </div>
+        <button id="send-phone" class="phone-send" type="button" data-i18n="sendPhone">示範推播目前內容</button>
+        <label class="auto-voice"><input id="auto-voice" type="checkbox"><span data-i18n="autoVoice">自動播放每段介紹</span></label>
+        <p id="voice-status" role="status"></p>
+      </section>
+      <section class="topics">
+        <div class="tabs" role="tablist" aria-label="主題">
+          <button role="tab" id="tab-info" data-topic="info" aria-controls="topic-panel" aria-selected="true"><img src="assets/classmate-ui/info.png" alt=""><span data-i18n="info">資訊</span></button>
+          <button role="tab" id="tab-food" data-topic="food" aria-controls="topic-panel" aria-selected="false" tabindex="-1"><img src="assets/classmate-ui/food.png" alt=""><span data-i18n="food">美食</span></button>
+          <button role="tab" id="tab-photo" data-topic="photo" aria-controls="topic-panel" aria-selected="false" tabindex="-1"><img src="assets/classmate-ui/photo.png" alt=""><span data-i18n="photo">拍照</span></button>
+        </div>
+        <div id="topic-panel" role="tabpanel" aria-labelledby="tab-info"><p id="topic-copy"></p></div>
+        <details><summary data-i18n="questions">景點問答</summary><div id="questions"></div></details>
+        <a id="source" target="_blank" rel="noopener" data-i18n="source">景點資料・臺北旅遊網 ↗</a>
+      </section>
+    </aside>
+  </main>
+  <dialog id="saved-dialog">
+    <div class="dialog-heading"><h2 data-i18n="saved">我的收藏</h2><form method="dialog"><button data-i18n="close">關閉</button></form></div>
+    <p data-i18n="local">收藏保存在本機，可在這裡回到喜歡的段落。</p>
+    <div id="saved-list"></div>
+    <button id="clear-saved" type="button" data-i18n="clear">清除收藏</button>
+  </dialog>
+  <dialog id="phone-dialog" class="phone-dialog">
+    <div class="dialog-heading"><h2 data-i18n="phone">手機推播預覽</h2><form method="dialog"><button data-i18n="close">關閉</button></form></div>
+    <p class="phone-note" data-i18n="phoneNote">本機模擬通知畫面，尚未連線到實體手機。</p>
+    <section class="pairing">
+      <button id="pair-phone" type="button" data-i18n="pair">配對手機</button>
+      <p id="pair-status" role="status"></p>
+      <div id="pair-links"></div>
+    </section>
+    <div class="phone-screen">
+      <div class="phone-app">ClearCue <span data-i18n="notifications">旅程通知</span></div>
+      <div id="phone-list"></div>
+    </div>
+  </dialog>
+  <dialog id="review-dialog">
+    <div class="dialog-heading"><h2 data-i18n="review">旅程回顧</h2><form method="dialog"><button data-i18n="close">關閉</button></form></div>
+    <p id="review-count"></p>
+    <div id="review-list"></div>
+  </dialog>
+</body>
+</html>

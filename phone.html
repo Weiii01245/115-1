@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClearCue｜手機旅程</title>
+  <link rel="stylesheet" href="assets/dadaocheng-demo.css">
+  <script src="assets/phone.js" defer></script>
+  <style>
+    body{max-width:600px;margin:auto;padding:24px 18px}
+    h1{margin:12px 0} form{display:grid;gap:12px;margin:24px 0}
+    input{padding:12px;background:#15271b;color:#fff;border:1px solid #63816c;border-radius:8px;letter-spacing:.2em;text-transform:uppercase}
+    #phone-status{color:#b6ff00}
+    .phone-notification a{display:inline-flex;color:#b6ff00;margin-top:12px}
+  </style>
+</head>
+<body>
+  <p class="eyebrow">ClearCue</p>
+  <h1>我的大稻埕旅程</h1>
+  <p>保持此頁開啟，即可接收車窗送來的景點、美食和拍照資訊。</p>
+  <form id="join">
+    <label for="code">輸入車窗上的六位配對碼</label>
+    <input id="code" name="code" maxlength="6" minlength="6" pattern="[a-fA-F0-9]{6}" autocomplete="off" required>
+    <button class="primary" type="submit">加入這趟旅程</button>
+  </form>
+  <p id="phone-status" role="status"></p>
+  <div id="messages"></div>
+</body>
+</html>
