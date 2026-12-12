@@ -1,0 +1,43 @@
+name: Publish current ClearCue demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - release.patch
+      - .github/workflows/publish.yml
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Apply uploaded project update
+        shell: bash
+        run: |
+          if test -f release.patch; then
+            git apply --check release.patch
+            git apply --binary release.patch
+            git rm release.patch
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add --all
+            git commit -m 'Replace legacy demo with current ClearCue project'
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - name: Deploy current demo
+        id: deployment
+        uses: actions/deploy-pages@v4
