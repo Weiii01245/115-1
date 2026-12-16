@@ -1,6 +1,8 @@
 'use strict';
 const http = require('node:http');
 const fs = require('node:fs/promises');
+const {createReadStream} = require('node:fs');
+const {pipeline} = require('node:stream/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const os = require('node:os');
@@ -88,12 +90,36 @@ const server = http.createServer(async (request, response) => {
     if (!['GET','HEAD'].includes(request.method)) return json(response,405,{error:'Method not allowed'});
     let relative = decodeURIComponent(endpoint).replace(/^\/+/, '');
     if (!relative) relative = 'index.html';
-    const allowed = ['dadaocheng-demo.html','phone.html','index.html','window-landing-standalone-next.html'].includes(relative) || relative.startsWith('assets/');
+    const allowed = ['index.html','footage-demo.html','dadaocheng-demo.html','phone.html','window-landing-standalone-next.html','_archive/window-landing-standalone-next.html'].includes(relative) || relative.startsWith('assets/');
     const target = path.resolve(root, relative);
     if (!allowed || !types[path.extname(target).toLowerCase()] || !target.startsWith(root + path.sep)) return json(response,403,{error:'Forbidden'});
-    const content = await fs.readFile(target);
-    response.writeHead(200, {'Content-Type':types[path.extname(target).toLowerCase()] || 'application/octet-stream','Cache-Control':'no-cache'});
-    response.end(request.method === 'HEAD' ? undefined : content);
+    const {size} = await fs.stat(target);
+    const headers = {'Content-Type':types[path.extname(target).toLowerCase()], 'Cache-Control':'no-cache', 'Accept-Ranges':'bytes'};
+    let start = 0, end = size - 1, status = 200;
+    if (request.headers.range) {
+      const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range);
+      if (!range || (!range[1] && !range[2])) {
+        response.writeHead(416, {'Content-Range':'bytes */' + size});
+        return response.end();
+      }
+      if (range[1]) {
+        start = Number(range[1]);
+        end = range[2] ? Math.min(Number(range[2]), end) : end;
+      } else {
+        const suffix = Number(range[2]);
+        start = suffix > 0 ? Math.max(0, size - suffix) : size;
+      }
+      if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= size) {
+        response.writeHead(416, {'Content-Range':'bytes */' + size});
+        return response.end();
+      }
+      status = 206;
+      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + size;
+    }
+    headers['Content-Length'] = size ? end - start + 1 : 0;
+    response.writeHead(status, headers);
+    if (request.method === 'HEAD' || !size) return response.end();
+    await pipeline(createReadStream(target, {start, end}), response);
   } catch (error) {
     if (!response.headersSent) json(response, error.code === 'ENOENT' ? 404 : 400, {error:'Unable to process request'});
     else response.end();
