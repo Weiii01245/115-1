@@ -181,6 +181,13 @@
     if (next) { seek(next.start - sourceOffset); play(); }
   });
   $('progress').addEventListener('input', event => seek(Number(event.target.value)));
+  window.setDadaochengProgress = (value, maximum = 1023) => {
+    const number = Number(value), max = Number(maximum);
+    if (!ready || !Number.isFinite(number) || !Number.isFinite(max) || max <= 0) return false;
+    pause();
+    seek(Math.max(0, Math.min(1, number / max)) * clipDuration);
+    return true;
+  };
   $('auto-voice').addEventListener('change', () => {
     if (!video.paused) narrate(stops.find(stop => stop.id === activeId));
     else stopVoice();

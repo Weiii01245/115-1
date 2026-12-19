@@ -7,6 +7,7 @@
   <title>窗知｜大稻埕實拍導覽</title>
   <link rel="stylesheet" href="assets/footage-demo.css">
   <script src="assets/footage-demo.js" defer></script>
+  <script src="assets/arduino-pot.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -48,6 +49,18 @@
         <output id="clock" aria-label="展示播放時間">00:00 / 00:54.8</output>
         <label class="voice-toggle"><input type="checkbox" id="auto-voice">自動語音</label>
       </div>
+      <section class="pot-controls" aria-label="Arduino 實體旋鈕">
+        <button type="button" id="connect-pot">連接 Arduino 旋鈕</button>
+        <output id="pot-value">尚未連接</output>
+        <label><input type="checkbox" id="pot-reverse">反轉方向</label>
+        <details>
+          <summary>旋鈕校正</summary>
+          <p>轉到最左端後設為起點，再轉到最右端設為終點。</p>
+          <button type="button" id="pot-min" disabled>設為起點</button>
+          <button type="button" id="pot-max" disabled>設為終點</button>
+        </details>
+        <p id="pot-status" role="status">接好 USB 後按連接，選擇 Arduino 的連接埠。轉動旋鈕即可探索街景。</p>
+      </section>
       <div class="timeline">
         <div class="segment-marks" id="segment-marks" aria-hidden="true"></div>
         <label class="sr-only" for="progress">影片播放進度</label>
