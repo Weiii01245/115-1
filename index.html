@@ -505,6 +505,7 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 @media(prefers-reduced-motion:reduce) { .wx-flight-feedback:not(:empty) { animation:none } }
 </style>
 <link rel="stylesheet" href="assets/flight-polish.css?v=night-1">
+<link rel="stylesheet" href="assets/flight-studio.css?v=team-1">
 </head>
 <body>
 <section id="wx-landing" class="wx" aria-label="窗知互動車窗專案">
@@ -758,14 +759,27 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 </div>
 <div class="wx-flight-overlay" data-flight-overlay>
   <div class="wx-flight-card">
-    <p class="wx-flight-eyebrow" data-flight-eyebrow>窗知 · 城市飛行挑戰</p>
-    <h2 data-flight-heading>把城市風景變成你的分數</h2>
-    <p data-flight-instructions>按住空白鍵或滑鼠升空，放開下降。閃避亮綠建築、收集螢光綠印章。每局 45 秒，前三次碰撞有保護，第四次碰撞結算。</p>
-    <div class="wx-flight-options">
+    <div class="wx-flight-intro">
+      <img class="wx-flight-wordmark" src="assets/logo.png" alt="窗知 ClearCue" width="100" height="65">
+      <h2 data-flight-heading>把城市風景變成你的分數</h2>
+      <div class="wx-flight-preview" aria-hidden="true"><svg viewBox="-65 -45 130 90"><g data-flight-preview-car></g></svg></div>
+      <p class="wx-flight-car-name" data-flight-car-name>窗知小巴</p>
+      <div class="wx-flight-summary" data-flight-result role="status"></div>
+    </div>
+    <div class="wx-flight-panel">
+      <div class="wx-flight-help"><span class="wx-flight-help-icon" aria-hidden="true"></span><p data-flight-instructions>按住空白鍵或滑鼠升空，放開下降。閃避亮綠建築、收集螢光綠印章。每局 45 秒，前三次碰撞有保護，第四次碰撞結算。</p></div>
+      <div class="wx-flight-options">
       <button type="button" data-flight-mode="easy" aria-pressed="true">輕鬆飛行</button>
       <button type="button" data-flight-mode="challenge" aria-pressed="false">進階挑戰</button>
     </div>
-    <details class="wx-draw-car" data-draw-section>
+      <button type="button" class="wx-flight-primary" data-flight-start>開始挑戰</button>
+      <form data-flight-form hidden>
+      <label><span data-flight-name-label>你的暱稱</span><input name="nickname" maxlength="12" autocomplete="off" placeholder="玩家" required/></label>
+      <button type="submit" data-flight-submit>登記成績</button>
+    </form>
+      <p class="wx-flight-notice" data-flight-notice role="status"></p>
+      <details class="wx-flight-board"><summary data-flight-board-title>本機排行榜 · 輕鬆飛行</summary><ol data-flight-board></ol><p data-flight-board-note>成績只保存在這台裝置。</p></details>
+      <details class="wx-draw-car" data-draw-section>
       <summary data-draw-copy="title">畫出你的飛行車</summary>
       <p data-draw-copy="instructions">在框內畫車，按「套用車子」再出發。透明處不會撞到建築。</p>
       <canvas data-car-canvas width="480" height="240" aria-label="畫出你的車子"></canvas>
@@ -779,13 +793,7 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
       </div>
       <p data-car-status role="status">可先畫一圈車身，再加上輪子。</p>
     </details>
-    <p data-flight-result role="status"></p>
-    <button type="button" class="wx-flight-primary" data-flight-start>開始挑戰</button>
-    <form data-flight-form hidden>
-      <label><span data-flight-name-label>你的暱稱</span><input name="nickname" maxlength="12" autocomplete="off" placeholder="玩家" required/></label>
-      <button type="submit" data-flight-submit>登記成績</button>
-    </form>
-    <details class="wx-flight-board"><summary data-flight-board-title>本機排行榜 · 輕鬆飛行</summary><ol data-flight-board></ol><p data-flight-board-note>成績只保存在這台裝置。</p></details>
+    </div>
   </div>
 </div>
 <div class="wx-flight-countdown" data-flight-countdown hidden aria-live="polite"></div>
@@ -928,7 +936,7 @@ function applyCar() {
  carImage=normalized.toDataURL('image/png');
  const image=document.createElementNS('http://www.w3.org/2000/svg','image');
  image.setAttribute('href',carImage);image.setAttribute('x','-36');image.setAttribute('y','-27');image.setAttribute('width','72');image.setAttribute('height','54');
- player.replaceChildren(image);dirtyCar=false;carStatus.textContent=drawWords().applied;return true;
+ player.replaceChildren(image);dirtyCar=false;carStatus.textContent=drawWords().applied;renderFlightPreview();return true;
 }
 function buildingContains(item, x, y) {
  if(!item.outline)return true;
@@ -975,7 +983,7 @@ gameSection.querySelector('[data-car-clear]').addEventListener('click',()=>{save
 gameSection.querySelector('[data-car-undo]').addEventListener('click',()=>{const previous=history.pop();if(previous){ctx.putImageData(previous,0,0);dirtyCar=true}});
 gameSection.querySelector('[data-car-apply]').addEventListener('click',applyCar);
 gameSection.querySelector('[data-car-default]').addEventListener('click',()=>{
- carImage='';carMask=null;dirtyCar=false;player.innerHTML=originalCar;carStatus.textContent=drawWords().original;
+ carImage='';carMask=null;dirtyCar=false;player.innerHTML=originalCar;carStatus.textContent=drawWords().original;renderFlightPreview();
 });
 const overlay = gameSection.querySelector('[data-flight-overlay]');
 const pauseButton = gameSection.querySelector('[data-flight-pause]');
@@ -983,7 +991,7 @@ const startButton = gameSection.querySelector('[data-flight-start]');
 const form = gameSection.querySelector('[data-flight-form]');
 const board = gameSection.querySelector('[data-flight-board]');
 const feedback = gameSection.querySelector('[data-flight-feedback]');
-gameSection.querySelector('.wx-flight-card').append(drawSection);
+gameSection.querySelector('.wx-flight-panel').append(drawSection);
 const gameCopy = {
  zh:{title:'城市飛行挑戰',heading:'把城市風景變成你的分數',instructions:'按住空白鍵或遊戲畫面升空，放開下降。閃避亮綠建築，每棟 +10 分；收集螢光綠印章，每枚 +5 分。每局 45 秒，前三次碰撞有保護，第四次碰撞結算。',easy:'輕鬆飛行',challenge:'進階挑戰',start:'開始挑戰',again:'再挑戰一次',pause:'暫停',resume:'繼續飛行',paused:'已暫停',finish:'挑戰結束',complete:'成功抵達終點！',score:'分數',lives:'保護',time:'剩餘',name:'你的暱稱',submit:'登記成績',board:'本機排行榜',note:'成績只保存在這台裝置，每種難度保留前 5 名。',empty:'還沒有紀錄，來當第一位挑戰者！',hit:'碰撞！短暫保護中',stamp:'印章 +5',pass:'飛越 +10',hint:'按住升空 · 放開下降 · P 暫停',saved:'成績已儲存。',storage:'成績已登記在本次頁面；瀏覽器無法長期保存。',guest:'玩家'},
  en:{title:'City Flight Challenge',heading:'Turn the city into your score',instructions:'Hold Space or the game area to rise. Release to descend. Dodge bright-green buildings (+10 each) and collect green stamps (+5 each). You have 45 seconds and protection for 3 hits; the fourth hit ends the run.',easy:'Easy flight',challenge:'Challenge',start:'Start flight',again:'Play again',pause:'Pause',resume:'Resume',paused:'Paused',finish:'Flight over',complete:'Destination reached!',score:'Score',lives:'Shields',time:'Left',name:'Nickname',submit:'Save score',board:'Local leaderboard',note:'Top 5 scores per mode, stored on this device.',empty:'No scores yet. Be the first!',hit:'Hit! Brief protection',stamp:'Stamp +5',pass:'Cleared +10',hint:'Hold to rise · Release to descend · P to pause',saved:'Score saved. Next player!',storage:'Saved for this page only. Browser storage is unavailable.',guest:'Player'},
@@ -1085,6 +1093,15 @@ function updateFlightParticles(dt,speed) {
   p.node.setAttribute('cx',p.x);p.node.setAttribute('cy',p.y);p.node.setAttribute('opacity',String(p.life/.42));return true;
  });
 }
+function renderFlightPreview() {
+ const preview=gameSection.querySelector('[data-flight-preview-car]');
+ const car=player.cloneNode(true);
+ car.removeAttribute('id');car.removeAttribute('class');car.setAttribute('transform','translate(0 0)');
+ car.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+ preview.replaceChildren(car);
+ const names={zh:['窗知小巴','你畫的飛行車'],en:['ClearCue bus','Your flying car'],ja:['窓知バス','あなたの車']};
+ gameSection.querySelector('[data-flight-car-name]').textContent=(names[interfaceLanguage]||names.zh)[carImage?1:0];
+}
 function renderBoard() {
  board.replaceChildren();
  const entries = records.filter(r => r.mode === mode).sort((a,b) => b.score-a.score).slice(0,5);
@@ -1108,7 +1125,8 @@ function renderFlight() {
  drawSection.querySelectorAll('[data-draw-copy]').forEach(node=>node.textContent=drawWords()[node.dataset.drawCopy]);
  carStatus.textContent=carImage?drawWords().applied:dirtyCar?drawWords().drawing:drawWords().ready;
  gameSection.querySelector('[data-flight-title]').textContent=c.title;
- gameSection.querySelector('[data-flight-eyebrow]').textContent='ClearCue · '+c.title;
+ renderFlightPreview();
+ gameSection.querySelector('[data-flight-notice]').textContent='';
  gameSection.querySelector('[data-flight-heading]').textContent=flightState==='paused'?c.paused:flightState==='ended'?(elapsed>=45?c.complete:c.finish):c.heading;
  gameSection.querySelector('[data-flight-instructions]').textContent=c.instructions+' '+polishWords().ramp;
  renderFlightHud();
@@ -1122,9 +1140,15 @@ function renderFlight() {
  startButton.textContent=flightState==='paused'?c.resume:flightState==='ended'?c.again:c.start;
  overlay.hidden=['countdown','running'].includes(flightState);
  form.hidden=flightState!=='ended'||scoreSubmitted;
- gameSection.querySelector('[data-flight-result]').textContent=flightState==='ended'
- ? c.score+' '+points+' · '+polishWords().stamps+' '+stamps+' · '+polishWords().cleared+' '+cleared+' · '+polishWords().combo+' '+maxCombo+' · '+polishWords().speed+' '+flightDifficulty(elapsed,runMode).multiplier.toFixed(1)+'×'
- : '';
+ const result=gameSection.querySelector('[data-flight-result]');
+ result.replaceChildren();
+ if(flightState==='ended'){
+  const metrics=[[c.score,points],[polishWords().stamps,stamps],[polishWords().cleared,cleared],[polishWords().combo,maxCombo]];
+  for(const [label,value] of metrics){
+   const stat=document.createElement('div'),name=document.createElement('small'),number=document.createElement('strong');
+   name.textContent=label;number.textContent=String(value);stat.append(name,number);result.append(stat);
+  }
+ }
  gameSection.querySelectorAll('[data-flight-mode]').forEach(button=>{
    button.textContent=c[button.dataset.flightMode];
    button.setAttribute('aria-pressed',String(mode===button.dataset.flightMode));
@@ -1257,7 +1281,8 @@ function spawn() {
  sceneryDistance+=speed*dt;
  for(const id of ['wx-game-fast','wx-game-mid','wx-game-far']) {
    const factor=id==='wx-game-fast'?.5:id==='wx-game-mid'?.18:.07;
-   document.getElementById(id).setAttribute('transform','translate('+(-(sceneryDistance*factor%1600))+' 0)');
+   const repeat=id==='wx-game-fast'?1840:1600;
+   document.getElementById(id).setAttribute('transform','translate('+(-(sceneryDistance*factor%repeat))+' 0)');
  }
  if(elapsed>toastUntil)feedback.textContent='';
  renderFlightHud();
@@ -1276,7 +1301,7 @@ form.addEventListener('submit',event=>{
  records.push({name:nickname,score:points,mode:runMode,car:runCarImage});
  records=['easy','challenge'].flatMap(level=>records.filter(r=>r.mode===level).sort((a,b)=>b.score-a.score).slice(0,5));
  let text=words().saved;try{localStorage.setItem(recordKey,JSON.stringify(records))}catch{text=words().storage}
- scoreSubmitted=true;form.reset();renderFlight();gameSection.querySelector('[data-flight-result]').textContent=text;
+ scoreSubmitted=true;form.reset();renderFlight();gameSection.querySelector('[data-flight-notice]').textContent=text;
 });
 window.addEventListener('keydown',event=>{
  if(gameSection.hidden||event.target instanceof HTMLInputElement)return;
