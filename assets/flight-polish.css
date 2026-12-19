@@ -1,0 +1,151 @@
+/* The flight game has its own palette and controls, scoped away from the guide. */
+#wx-game-section {
+  --sky: #192e3b;
+  --bldg: #344f57;
+  --bldg-far: #253f4b;
+  background: #101c25;
+  color: #f0eadb;
+  padding: 94px clamp(16px, 3vw, 48px) 45px;
+}
+#wx-game-section .wx-game-back {
+  top: 23px;
+  left: clamp(16px, 3vw, 48px);
+  background: transparent;
+  border: 1px solid #4b6068;
+  border-radius: 5px;
+  color: #d6dfdc;
+  font-size: 13px;
+}
+#wx-game-section button:focus-visible, #wx-game-section summary:focus-visible,
+#wx-game-section canvas:focus-visible { outline: 2px solid #efd28a; outline-offset: 4px; }
+#wx-game-svg {
+  border: 1px solid #56706f;
+  border-radius: 12px;
+  background: #192e3b;
+  box-shadow: 0 16px 45px #0003;
+  outline: none;
+}
+.wx-flight-toolbar {
+  top: 16px;
+  left: clamp(165px, 18vw, 245px);
+  right: clamp(16px, 3vw, 48px);
+  height: 62px;
+  color: #efe9da;
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+}
+.wx-flight-toolbar > div { display: flex; align-items: center; gap: 38px; flex: 1; }
+.wx-flight-toolbar strong { font-size: 13px; font-weight: 600; letter-spacing: .15em; color: #a4b8b6; }
+[data-flight-hud] { display: flex; align-items: center; gap: clamp(15px, 3vw, 48px); }
+.wx-flight-stat { display: grid; gap: 2px; min-width: 50px; }
+.wx-flight-stat small { font-size: 10px; letter-spacing: .12em; color: #a4b8b6; }
+.wx-flight-stat b { font-size: 26px; font-weight: 700; line-height: 1.1; color: #f6eedb; font-variant-numeric: tabular-nums; }
+.wx-flight-stat [data-stat="lives"] { color: #e3be76; font-size: 17px; letter-spacing: 3px; }
+.wx-flight-toolbar button { padding: 9px 13px; border-radius: 5px; font-size: 12px; background: transparent; border-color: #4b6068; min-height: 39px; }
+.wx-flight-toolbar button:hover { background: #304851; }
+.wx-flight-toolbar button:disabled { opacity: .4; cursor: default; }
+.wx-flight-stage { left: clamp(16px, 3vw, 48px); right: clamp(16px, 3vw, 48px); top: 84px; height: 2px; background: #30464e; }
+.wx-flight-stage span { background: #e3be76 !important; box-shadow: none !important; }
+.wx-flight-hint { bottom: 13px; color: #9aafae; font-size: 12px; letter-spacing: .04em; }
+.wx-flight-overlay {
+  inset: 94px clamp(16px, 3vw, 48px) 45px;
+  border-radius: 12px;
+  background: #101d27a8;
+  backdrop-filter: blur(4px);
+  padding: 20px;
+}
+.wx-flight-card {
+  display: block;
+  width: min(100%, 510px);
+  border: 1px solid #64746e;
+  border-radius: 10px;
+  background: #f1ebdc;
+  color: #20363c;
+  box-shadow: 0 14px 55px #0004;
+  padding: clamp(22px, 3vh, 34px);
+  font-size: 13px;
+  line-height: 1.7;
+  animation: wx-flight-card-enter .18s cubic-bezier(.2,.8,.2,1);
+}
+.wx-flight-card .wx-flight-eyebrow { color: #526b6a; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 8px; }
+.wx-flight-card h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; margin: 0 0 15px; }
+.wx-flight-card [data-flight-instructions] { color: #536767; font-size: 13px; line-height: 1.85; margin-bottom: 17px; }
+.wx-flight-card button { color: #20363c; background: transparent; border: 1px solid #a0aaa0; border-radius: 5px; font-size: 12px; }
+.wx-flight-card button:hover { background: #e2dfd0; border-color: #536e68; }
+.wx-flight-options { gap: 0; padding: 3px; border: 1px solid #a8b2a6; border-radius: 6px; display: inline-flex; margin: 0 0 15px; }
+.wx-flight-options button { border: 0; border-radius: 3px; padding: 7px 22px; }
+.wx-flight-options button[aria-pressed="true"] { color: #f7f1e2; background: #34574f; }
+.wx-flight-card > button.wx-flight-primary {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 18px;
+  border: 1px solid #273f3e;
+  border-radius: 5px;
+  background: #284d46;
+  background-image: none;
+  color: #fff7e2;
+  text-shadow: none;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .06em;
+}
+.wx-flight-card > button.wx-flight-primary:hover { background: #39665b; filter: none; }
+.wx-flight-card > button.wx-flight-primary:active { transform: translateY(1px); }
+.wx-flight-card [data-flight-result]:empty { display: none; }
+.wx-flight-card [data-flight-result] { padding: 14px 0; margin: 0 0 12px; border-bottom: 1px solid #b8beb0; font-size: 15px; font-weight: 600; }
+.wx-flight-card .wx-flight-board { margin-top: 17px; padding-top: 13px; border-color: #b8beb0; font-size: 12px; }
+.wx-flight-card .wx-flight-board summary { cursor: pointer; font-weight: 600; color: #45645d; }
+.wx-flight-card .wx-flight-board ol { margin: 10px 0; }
+.wx-flight-card .wx-flight-board li { border-bottom: 1px solid #d3d6c7; padding: 5px 0; }
+.wx-flight-card [data-flight-board-note] { color: #6b7c71; font-size: 10px; }
+.wx-flight-card > .wx-draw-car { display: block; margin-top: 12px; border-top: 1px solid #b8beb0; padding-top: 12px; }
+.wx-draw-car > summary { color: #45645d; font-weight: 600; cursor: pointer; }
+.wx-flight-card .wx-draw-car p { color: #63776e; font-size: 12px; }
+.wx-flight-card [data-car-canvas] { background-color: #dce2d3; background-image: linear-gradient(#9ead9c22 1px,transparent 1px),linear-gradient(90deg,#9ead9c22 1px,transparent 1px); border-color: #91a28d; }
+.wx-flight-card .wx-draw-tools { gap: 5px; }
+.wx-flight-card .wx-draw-tools button { padding: 6px 8px; font-size: 11px; }
+.wx-flight-card [data-car-erase][aria-pressed="true"] { color: #25483c; border-color: #25483c; background: #d4ddca; }
+.wx-flight-card [data-flight-form] { margin: 15px 0 0; }
+.wx-flight-card [data-flight-form] input { color: #243b37; background: #f9f5eb; border-color: #9bab9a; }
+.wx-flight-feedback { top: 113px; background: #f0e7d5; color: #273e35; border: 1px solid #91a58c; font-size: 13px; border-radius: 4px; }
+.wx-flight-countdown { position: absolute; inset: 94px 0 45px; display: grid; place-items: center; z-index: 9; pointer-events: none; font: 800 clamp(75px, 12vw, 150px)/1 system-ui,sans-serif; color: #f5e8c8; text-shadow: 0 3px 0 #263b37; }
+.wx-flight-countdown[hidden] { display: none; }
+#wx-player { transition: opacity .1s; }
+#wx-player.wx-flight-invulnerable { opacity: .55; filter: none; }
+#wx-game-section[data-held="true"] #wx-thrust { opacity: 1; }
+#wx-thrust { opacity: .15; }
+#wx-game-svg.wx-flight-hit { animation: wx-flight-impact .16s ease-out; }
+@keyframes wx-flight-impact { 25% { transform: translateX(-3px); } 70% { transform: translateX(2px); } }
+@keyframes wx-flight-card-enter { from { transform: translateY(7px); } to { transform: translateY(0); } }
+@media (max-width: 740px) {
+  #wx-game-section { padding-top: 116px; }
+  .wx-flight-toolbar { top: 62px; height: 42px; left: 17px; right: 17px; }
+  .wx-flight-toolbar > div { gap: 0; }
+  .wx-flight-toolbar strong { display: none; }
+  [data-flight-hud] { gap: 24px; }
+  .wx-flight-stat b { font-size: 22px; }
+  .wx-flight-stat small { font-size: 9px; }
+  .wx-flight-stat [data-stat="lives"] { font-size: 14px; }
+  .wx-flight-toolbar button { min-height: 32px; padding: 6px 9px; font-size: 11px; }
+  .wx-flight-stage { top: 108px; }
+  .wx-flight-overlay, .wx-flight-countdown { top: 116px; }
+  .wx-flight-overlay { padding: 12px; }
+  .wx-flight-card { padding: 22px; }
+  .wx-flight-card h2 { font-size: 32px; }
+  .wx-flight-card [data-flight-instructions] { font-size: 12px; }
+  .wx-flight-feedback { top: 130px; }
+}
+@media (max-height: 600px) and (min-width: 741px) {
+  #wx-game-section { padding-top: 74px; padding-bottom: 29px; }
+  .wx-flight-toolbar { top: 8px; height: 50px; }
+  #wx-game-section .wx-game-back { top: 12px; }
+  .wx-flight-stage { top: 65px; }
+  .wx-flight-overlay, .wx-flight-countdown { top: 74px; bottom: 29px; }
+  .wx-flight-card { padding: 18px 25px; }
+  .wx-flight-card h2 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wx-game-section *, #wx-game-section *::before { animation: none !important; transition: none !important; }
+}

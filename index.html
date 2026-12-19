@@ -504,6 +504,7 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 @keyframes wx-score-pop { from { opacity:.2; margin-top:7px } }
 @media(prefers-reduced-motion:reduce) { .wx-flight-feedback:not(:empty) { animation:none } }
 </style>
+<link rel="stylesheet" href="assets/flight-polish.css?v=night-1">
 </head>
 <body>
 <section id="wx-landing" class="wx" aria-label="窗知互動車窗專案">
@@ -752,6 +753,7 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 <button class="wx-back-home wx-back wx-game-back" type="button">← 回到車廂</button>
 <div class="wx-flight-toolbar">
   <div><strong data-flight-title>城市飛行挑戰</strong><span data-flight-hud></span></div>
+  <button type="button" data-flight-sound aria-pressed="true">音效 開</button>
   <button type="button" data-flight-pause disabled>暫停</button>
 </div>
 <div class="wx-flight-overlay" data-flight-overlay>
@@ -763,8 +765,8 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
       <button type="button" data-flight-mode="easy" aria-pressed="true">輕鬆飛行</button>
       <button type="button" data-flight-mode="challenge" aria-pressed="false">進階挑戰</button>
     </div>
-    <section class="wx-draw-car" data-draw-section>
-      <h3 data-draw-copy="title">畫出你的飛行車</h3>
+    <details class="wx-draw-car" data-draw-section>
+      <summary data-draw-copy="title">畫出你的飛行車</summary>
       <p data-draw-copy="instructions">在框內畫車，按「套用車子」再出發。透明處不會撞到建築。</p>
       <canvas data-car-canvas width="480" height="240" aria-label="畫出你的車子"></canvas>
       <div class="wx-draw-tools">
@@ -776,22 +778,49 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
         <button type="button" data-draw-copy="default" data-car-default>使用原本小車</button>
       </div>
       <p data-car-status role="status">可先畫一圈車身，再加上輪子。</p>
-    </section>
+    </details>
     <p data-flight-result role="status"></p>
     <button type="button" class="wx-flight-primary" data-flight-start>開始挑戰</button>
     <form data-flight-form hidden>
       <label><span data-flight-name-label>你的暱稱</span><input name="nickname" maxlength="12" autocomplete="off" placeholder="玩家" required/></label>
       <button type="submit" data-flight-submit>登記成績</button>
     </form>
-    <section class="wx-flight-board"><h3 data-flight-board-title>本機排行榜 · 輕鬆飛行</h3><ol data-flight-board></ol><p data-flight-board-note>成績只保存在這台裝置。</p></section>
+    <details class="wx-flight-board"><summary data-flight-board-title>本機排行榜 · 輕鬆飛行</summary><ol data-flight-board></ol><p data-flight-board-note>成績只保存在這台裝置。</p></details>
   </div>
 </div>
+<div class="wx-flight-countdown" data-flight-countdown hidden aria-live="polite"></div>
 <div class="wx-flight-feedback" data-flight-feedback role="status"></div>
 <div class="wx-flight-stage" data-flight-stage aria-label="關卡進度"><span></span></div>
 <div class="wx-flight-hint" data-flight-hint>按住升空 · 放開下降 · P 暫停</div>
 <svg id="wx-game-svg" class="wx-svg" viewBox="620 74 420 394" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="飛行模式遊戲">
-<defs><clipPath id="wx-glass-all"><path d="M120 78L560 78V470H120Z M620 76L1040 74V468H620Z M1100 72L1500 68V464H1100Z"/></clipPath></defs>
-<g id="wx-scene-two" class="wx-game-art"><rect x="620" y="76" width="420" height="392" fill="var(--wx-sky)"/><g clip-path="url(#wx-glass-all)"><use href="#wx-city"/><g id="wx-game-far"><use href="#wx-mid-city" x="0"/><use href="#wx-mid-city" x="1600"/></g><g id="wx-game-mid"><use href="#wx-near-city" x="0"/><use href="#wx-near-city" x="1600"/></g><g id="wx-game-fast"><use href="#wx-fast-city"/></g><g id="wx-obstacles"></g><g id="wx-player" transform="translate(700 280)"><rect x="-38" y="-10" width="76" height="24" fill="var(--wx-seat-hi)"/><path d="M-18-10L-2-29h29l17 19z" fill="var(--wx-bldg)"/><circle cx="-20" cy="18" r="8" fill="var(--wx-night)"/><circle cx="24" cy="18" r="8" fill="var(--wx-night)"/></g></g><text id="wx-score" x="668" y="151" class="wx-text wx-small">飛越 0 棟</text><g id="wx-game-message" class="wx-game-message"><rect x="650" y="275" width="360" height="82" class="wx-panel"/><path d="M650 275h2v82h-2z" class="wx-line"/><text x="672" y="323" class="wx-text wx-title">再試一次 · 按空白鍵</text></g></g>
+<defs>
+  <clipPath id="wx-glass-all"><rect x="620" y="74" width="1100" height="394"/></clipPath>
+  <linearGradient id="wx-night-sky" x2="0" y2="1"><stop stop-color="#172e3f"/><stop offset="1" stop-color="#44605e"/></linearGradient>
+  <pattern id="wx-far-houses" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M0 200V74h44V40h19V88h55V61h49v48h33v91Z" fill="#2b454f"/><path d="M11 95h5m13 0h5m49 15h5m20 0h5m19-25h5m14 0h5m-113 45h5m15 0h5" stroke="#c7c19b" stroke-width="3" opacity=".35"/></pattern>
+  <pattern id="wx-near-houses" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M0 200V114l20-12 20 12v86m0 0V85h65v115m0 0V105h39V68h37v132m0 0V128h19v72" fill="#36544f" stroke="#57756a" stroke-width="1"/><path d="M50 104h13v19H50zm25 0h14v19H75zm-25 37h13v19H50zm25 0h14v19H75zm80-52h14v17h-14zm0 34h14v17h-14z" fill="#baa974" opacity=".55"/></pattern>
+</defs>
+<g id="wx-scene-two" class="wx-game-art">
+  <rect x="620" y="74" width="1100" height="394" fill="url(#wx-night-sky)"/>
+  <g clip-path="url(#wx-glass-all)">
+    <g fill="#d5deca" opacity=".6"><circle cx="742" cy="123" r="1"/><circle cx="875" cy="157" r="1.2"/><circle cx="1124" cy="109" r="1"/><circle cx="1274" cy="175" r="1"/><circle cx="1455" cy="121" r="1.3"/></g>
+    <circle cx="996" cy="133" r="22" fill="#e2d5ad"/><circle cx="1005" cy="125" r="20" fill="#213a47"/>
+    <g id="wx-game-far"><rect x="0" y="200" width="4000" height="300" fill="url(#wx-far-houses)"/></g>
+    <g id="wx-game-mid"><rect x="0" y="285" width="4000" height="200" fill="url(#wx-near-houses)"/></g>
+    <g id="wx-game-fast"><path d="M0 456H4000V480H0Z" fill="#172d31"/><path d="M0 460H4000" stroke="#819185" stroke-width="1" stroke-dasharray="28 18"/></g>
+    <g id="wx-obstacles"></g><g id="wx-flight-particles"></g>
+    <g id="wx-player" transform="translate(700 260)">
+      <g id="wx-thrust" fill="#d9bc77"><path d="M-41-3l-20 4 20 3zM-42 8l-12 3 12 2z"/><path d="M-62 1h-13" stroke="#d9bc77" stroke-width="2"/></g>
+      <path d="M-34-16Q-34-23-26-23H22Q33-23 36-9L39 10Q39 18 30 18H-30Q-38 18-38 10V-10Z" fill="#eee4c9" stroke="#183137" stroke-width="2"/>
+      <path d="M-33-17H20Q27-17 30-7H-33Z" fill="#708e8b"/>
+      <path d="M-23-15v8m16-8v8m16-8v8" stroke="#d9e1cb" stroke-width="2"/>
+      <path d="M-36 4H36" stroke="#b8634e" stroke-width="4"/>
+      <path d="M20-3V15M-27-3V15" stroke="#799087" stroke-width="1"/>
+      <circle cx="-23" cy="19" r="7" fill="#183137"/><circle cx="25" cy="19" r="7" fill="#183137"/>
+      <circle cx="-23" cy="19" r="3" fill="#a3b3a6"/><circle cx="25" cy="19" r="3" fill="#a3b3a6"/>
+      <path d="M35-2h4v5h-4" fill="#f8d987"/><rect x="-36" y="8" width="3" height="5" fill="#bc6b58"/>
+    </g>
+  </g>
+</g>
 </svg>
 </section>
 <script>
@@ -915,7 +944,7 @@ function carHitsBuilding(item) {
  const width=carMask?72:60;
  const left=carMask?664:670,top=altitude-27;
  const x0=Math.max(0,Math.floor(item.x-left)),x1=Math.min(width,Math.ceil(item.x+item.w-left));
- const y0=Math.max(0,Math.floor(item.y-top)),y1=Math.min(54,Math.ceil(468-top));
+ const y0=Math.max(0,Math.floor(item.y-top)),y1=Math.min(54,Math.ceil(item.y+(item.h||468-item.y)-top));
  for(let y=y0;y<y1;y++){
   for(let x=x0;x<x1;x++){
    if((!carMask||carMask[y*72+x])&&buildingContains(item,left+x+.5,top+y+.5))return true;
@@ -954,8 +983,9 @@ const startButton = gameSection.querySelector('[data-flight-start]');
 const form = gameSection.querySelector('[data-flight-form]');
 const board = gameSection.querySelector('[data-flight-board]');
 const feedback = gameSection.querySelector('[data-flight-feedback]');
+gameSection.querySelector('.wx-flight-card').append(drawSection);
 const gameCopy = {
- zh:{title:'城市飛行挑戰',heading:'把城市風景變成你的分數',instructions:'按住空白鍵或遊戲畫面升空，放開下降。閃避亮綠建築，每棟 +10 分；收集螢光綠印章，每枚 +5 分。每局 45 秒，前三次碰撞有保護，第四次碰撞結算。',easy:'輕鬆飛行',challenge:'進階挑戰',start:'開始挑戰',again:'再挑戰一次',pause:'暫停',resume:'繼續飛行',paused:'已暫停',finish:'挑戰結束',complete:'成功抵達終點！',score:'分數',lives:'保護',time:'剩餘',name:'你的暱稱',submit:'登記成績',board:'本機排行榜',note:'成績只保存在這台裝置，每種難度保留前 5 名。',empty:'還沒有紀錄，來當第一位挑戰者！',hit:'碰撞！短暫保護中',stamp:'印章 +5',pass:'飛越 +10',hint:'按住升空 · 放開下降 · P 暫停',saved:'成績已登記，換下一位同學挑戰！',storage:'成績已登記在本次頁面；瀏覽器無法長期保存。',guest:'玩家'},
+ zh:{title:'城市飛行挑戰',heading:'把城市風景變成你的分數',instructions:'按住空白鍵或遊戲畫面升空，放開下降。閃避亮綠建築，每棟 +10 分；收集螢光綠印章，每枚 +5 分。每局 45 秒，前三次碰撞有保護，第四次碰撞結算。',easy:'輕鬆飛行',challenge:'進階挑戰',start:'開始挑戰',again:'再挑戰一次',pause:'暫停',resume:'繼續飛行',paused:'已暫停',finish:'挑戰結束',complete:'成功抵達終點！',score:'分數',lives:'保護',time:'剩餘',name:'你的暱稱',submit:'登記成績',board:'本機排行榜',note:'成績只保存在這台裝置，每種難度保留前 5 名。',empty:'還沒有紀錄，來當第一位挑戰者！',hit:'碰撞！短暫保護中',stamp:'印章 +5',pass:'飛越 +10',hint:'按住升空 · 放開下降 · P 暫停',saved:'成績已儲存。',storage:'成績已登記在本次頁面；瀏覽器無法長期保存。',guest:'玩家'},
  en:{title:'City Flight Challenge',heading:'Turn the city into your score',instructions:'Hold Space or the game area to rise. Release to descend. Dodge bright-green buildings (+10 each) and collect green stamps (+5 each). You have 45 seconds and protection for 3 hits; the fourth hit ends the run.',easy:'Easy flight',challenge:'Challenge',start:'Start flight',again:'Play again',pause:'Pause',resume:'Resume',paused:'Paused',finish:'Flight over',complete:'Destination reached!',score:'Score',lives:'Shields',time:'Left',name:'Nickname',submit:'Save score',board:'Local leaderboard',note:'Top 5 scores per mode, stored on this device.',empty:'No scores yet. Be the first!',hit:'Hit! Brief protection',stamp:'Stamp +5',pass:'Cleared +10',hint:'Hold to rise · Release to descend · P to pause',saved:'Score saved. Next player!',storage:'Saved for this page only. Browser storage is unavailable.',guest:'Player'},
  ja:{title:'シティフライト',heading:'街の風景をスコアにしよう',instructions:'スペースキーか画面を押すと上昇、放すと下降。明るい緑の建物を避けると10点、緑のスタンプは5点。45秒間、3回まで衝突を保護し、4回目で終了です。',easy:'かんたん',challenge:'チャレンジ',start:'スタート',again:'もう一度',pause:'一時停止',resume:'続ける',paused:'一時停止中',finish:'チャレンジ終了',complete:'終点に到着！',score:'スコア',lives:'保護',time:'残り',name:'ニックネーム',submit:'記録する',board:'端末ランキング',note:'難易度ごとに上位5件をこの端末に保存します。',empty:'最初の挑戦者になろう！',hit:'衝突！しばらく保護中',stamp:'スタンプ +5',pass:'通過 +10',hint:'押すと上昇 · 放すと下降 · Pで一時停止',saved:'記録しました。次のプレイヤーへ！',storage:'今回はページ内に記録しました。',guest:'プレイヤー'}
 };
@@ -985,10 +1015,14 @@ function resetFlightProgress() {
  gameSection.querySelector('[data-flight-stage] span').style.width='0%';
 }
 function renderFlightHud() {
- const c=words(), extra=polishWords(), difficulty=flightDifficulty(elapsed,mode);
- gameSection.querySelector('[data-flight-hud]').textContent=
-   c.score+' '+points+' · '+c.lives+' '+Math.max(0,lives-1)+' · '+c.time+' '+Math.max(0,Math.ceil(45-elapsed))+'s · '+
-   extra.level+' '+difficulty.level+' · '+difficulty.multiplier.toFixed(1)+'×';
+ const c=words(), hud=gameSection.querySelector('[data-flight-hud]');
+ if(!hud.children.length)hud.innerHTML='<span class="wx-flight-stat"><small data-label="score"></small><b data-stat="score"></b></span><span class="wx-flight-stat"><small data-label="lives"></small><b data-stat="lives"></b></span><span class="wx-flight-stat"><small data-label="time"></small><b data-stat="time"></b></span>';
+ for(const [key,value] of Object.entries({score:c.score,lives:c.lives,time:c.time})){
+  const label=hud.querySelector('[data-label="'+key+'"]');if(label.textContent!==value)label.textContent=value;
+ }
+ for(const [key,value] of Object.entries({score:String(points).padStart(4,'0'),lives:'●'.repeat(Math.max(0,lives))+'○'.repeat(4-Math.max(0,lives)),time:String(Math.max(0,Math.ceil(45-elapsed))).padStart(2,'0')})){
+  const node=hud.querySelector('[data-stat="'+key+'"]');if(node.textContent!==value)node.textContent=value;
+ }
  gameSection.querySelector('[data-flight-stage] span').style.width=(elapsed/45*100)+'%';
 }
 let velocity = 0, altitude = 260, invulnerable = 0, spawnIn = 1.2, flightRaf = 0, lastFrame = 0, toastUntil = 0;
@@ -998,7 +1032,59 @@ try {
  const value = JSON.parse(localStorage.getItem(recordKey) || '[]');
  if (Array.isArray(value)) records = value.filter(r => r && typeof r.name === 'string' && ['easy','challenge'].includes(r.mode) && Number.isFinite(r.score) && r.score >= 0).slice(0,10);
 } catch {}
+const nightCopy = {
+ zh:{title:'城市夜航',heading:'城市夜航',instructions:'按住升空，放開下降。穿過屋頂與懸掛招牌，沿途收集車票。45 秒，4 次機會。',easy:'漫遊',challenge:'挑戰',start:'準備起飛 →',again:'再飛一次 →',complete:'順利抵達',finish:'飛行結束',lives:'機會',hit:'擦撞 · 護盾已啟動',stamp:'車票 +5',hint:'空白鍵／按住畫面 升空　·　放開 下降　·　P 暫停',soundOn:'音效 開',soundOff:'音效 關',countdown:'準備'},
+ en:{title:'City Night Flight',heading:'City Night Flight',instructions:'Hold to rise. Release to descend. Dodge rooftops and hanging signs. Collect tickets. 45 seconds, four chances.',easy:'Cruise',challenge:'Challenge',start:'Take off →',again:'Fly again →',complete:'Arrived. Good night.',finish:'A short stop.',lives:'Chances',hit:'Bump · Shield active',stamp:'Ticket +5',hint:'Hold Space / screen to rise · Release to descend · P to pause',soundOn:'Sound on',soundOff:'Sound off',countdown:'Ready'},
+ ja:{title:'街のナイトフライト',heading:'街のナイトフライト',instructions:'押すと上昇、放すと下降。屋根と看板をよけて切符を集めよう。45秒、チャンスは4回。',easy:'クルーズ',challenge:'チャレンジ',start:'出発する →',again:'もう一度 →',complete:'到着。おやすみ。',finish:'ここでひと休み。',lives:'チャンス',hit:'衝突・シールド作動',stamp:'切符 +5',hint:'スペース／画面を押すと上昇 · 放すと下降 · Pで一時停止',soundOn:'音 オン',soundOff:'音 オフ',countdown:'準備'}
+};
+for(const code of ['zh','en','ja'])Object.assign(gameCopy[code],nightCopy[code]);
+Object.assign(flightPolish.zh,{stamps:'車票',combo:'連續收集',ramp:''});
+Object.assign(flightPolish.en,{stamps:'Tickets',ramp:''});
+Object.assign(flightPolish.ja,{stamps:'切符',ramp:''});
 const words = () => gameCopy[interfaceLanguage] || gameCopy.zh;
+const countdown = gameSection.querySelector('[data-flight-countdown]');
+const soundButton = gameSection.querySelector('[data-flight-sound]');
+const particleRoot = document.getElementById('wx-flight-particles');
+const reducedFlightMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let countdownRemaining=0, pauseFrom='running', hitStop=0, spawnCount=0;
+let particles=[], soundEnabled=true, audioContext=null;
+function flightTone(frequency, length=.1, type='sine') {
+ if(!soundEnabled)return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return;
+  audioContext ||= new Audio();
+  if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+  const oscillator=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;
+  oscillator.type=type;oscillator.frequency.setValueAtTime(frequency,now);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.06,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+length);
+  oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now);oscillator.stop(now+length);
+  oscillator.onended=()=>{oscillator.disconnect();gain.disconnect()};
+ }catch{}
+}
+soundButton.addEventListener('click',()=>{soundEnabled=!soundEnabled;soundButton.setAttribute('aria-pressed',String(soundEnabled));soundButton.textContent=soundEnabled?words().soundOn:words().soundOff;if(soundEnabled)flightTone(440)});
+function resizeFlight() {
+ const box=gameSvg.getBoundingClientRect();
+ const width=Math.max(420,Math.min(1000,394*box.width/Math.max(1,box.height)));
+ gameSvg.setAttribute('viewBox','620 74 '+width.toFixed(2)+' 394');
+}
+window.addEventListener('resize',()=>{if(!gameSection.hidden){resizeFlight();pauseFlight()}});
+function burstFlight(x,y,color) {
+ if(reducedFlightMotion.matches)return;
+ for(let i=0;i<7;i++){
+  const node=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  node.setAttribute('r',String(i%2?1.8:2.6));node.setAttribute('fill',color);particleRoot.append(node);
+  const angle=i/7*Math.PI*2;
+  particles.push({node,x,y,vx:Math.cos(angle)*62,vy:Math.sin(angle)*62,life:.42});
+ }
+}
+function updateFlightParticles(dt,speed) {
+ particles=particles.filter(p=>{
+  p.life-=dt;if(p.life<=0){p.node.remove();return false}
+  p.x+=(p.vx-speed*.4)*dt;p.y+=p.vy*dt;
+  p.node.setAttribute('cx',p.x);p.node.setAttribute('cy',p.y);p.node.setAttribute('opacity',String(p.life/.42));return true;
+ });
+}
 function renderBoard() {
  board.replaceChildren();
  const entries = records.filter(r => r.mode === mode).sort((a,b) => b.score-a.score).slice(0,5);
@@ -1015,6 +1101,9 @@ function renderBoard() {
 }
 function renderFlight() {
  const c=words();
+ gameSection.dataset.flightState=flightState;
+ countdown.hidden=flightState!=='countdown';
+ soundButton.textContent=soundEnabled?c.soundOn:c.soundOff;
  drawSection.hidden=flightState==='paused';
  drawSection.querySelectorAll('[data-draw-copy]').forEach(node=>node.textContent=drawWords()[node.dataset.drawCopy]);
  carStatus.textContent=carImage?drawWords().applied:dirtyCar?drawWords().drawing:drawWords().ready;
@@ -1029,9 +1118,9 @@ function renderFlight() {
  gameSection.querySelector('[data-flight-board-title]').textContent=c.board+' · '+c[mode];
  gameSection.querySelector('[data-flight-board-note]').textContent=c.note;
  pauseButton.textContent=flightState==='paused'?c.resume:c.pause;
- pauseButton.disabled=!['running','paused'].includes(flightState);
+ pauseButton.disabled=!['countdown','running','paused'].includes(flightState);
  startButton.textContent=flightState==='paused'?c.resume:flightState==='ended'?c.again:c.start;
- overlay.hidden=flightState==='running';
+ overlay.hidden=['countdown','running'].includes(flightState);
  form.hidden=flightState!=='ended'||scoreSubmitted;
  gameSection.querySelector('[data-flight-result]').textContent=flightState==='ended'
  ? c.score+' '+points+' · '+polishWords().stamps+' '+stamps+' · '+polishWords().cleared+' '+cleared+' · '+polishWords().combo+' '+maxCombo+' · '+polishWords().speed+' '+flightDifficulty(elapsed,runMode).multiplier.toFixed(1)+'×'
@@ -1045,33 +1134,33 @@ function renderFlight() {
 }
 function toast(text) { feedback.textContent=text;toastUntil=elapsed+1.3; }
 function startGame() {
- stopGame();resetFlightProgress(); flightState='ready'; elapsed=0;points=0;lives=4;objects=[];obstacleRoot.replaceChildren();
+ resizeFlight();stopGame();resetFlightProgress(); flightState='ready'; elapsed=0;points=0;lives=4;objects=[];obstacleRoot.replaceChildren();
  altitude=260;velocity=0;player.setAttribute('transform','translate(700 260)');player.classList.remove('wx-flight-invulnerable');
  feedback.textContent='';scoreSubmitted=false;renderFlight();
  startButton.focus();
 }
 function stopGame() {
- cancelAnimationFrame(flightRaf);flightRaf=0;held=false;flightState='ready';
+ cancelAnimationFrame(flightRaf);flightRaf=0;held=false;flightState='ready';gameSection.dataset.flightState='ready';countdown.hidden=true;particles=[];particleRoot.replaceChildren();gameSvg.classList.remove('wx-flight-hit');
 }
 function beginFlight() {
  if(flightState==='paused'){resumeFlight();return}
- if(dirtyCar&&!applyCar()){canvas.scrollIntoView({block:'center'});return}
+ if(dirtyCar&&!applyCar()){drawSection.open=true;canvas.scrollIntoView({block:'center'});return}
  runCarImage=carImage;
  resetFlightProgress();
  cancelAnimationFrame(flightRaf);held=false;elapsed=0;lives=4;points=0;velocity=0;altitude=260;invulnerable=0;
- spawnIn=1.2;objects=[];obstacleRoot.replaceChildren();feedback.textContent='';scoreSubmitted=false;runMode=mode;
- flightState='running';lastFrame=performance.now();renderFlight();gameSvg.setAttribute('tabindex','0');gameSvg.focus();flightRaf=requestAnimationFrame(gameFrame);
+ spawnIn=1.1;spawnCount=0;hitStop=0;objects=[];obstacleRoot.replaceChildren();particles=[];particleRoot.replaceChildren();feedback.textContent='';scoreSubmitted=false;runMode=mode;
+ flightState='countdown';countdownRemaining=1.8;countdown.textContent='3';flightTone(330,.08);lastFrame=performance.now();renderFlight();gameSvg.setAttribute('tabindex','0');gameSvg.focus();flightRaf=requestAnimationFrame(gameFrame);
 }
 function pauseFlight() {
- if(flightState!=='running')return;
- flightState='paused';held=false;cancelAnimationFrame(flightRaf);flightRaf=0;renderFlight();startButton.focus();
+ if(!['running','countdown'].includes(flightState))return;
+ pauseFrom=flightState;flightState='paused';held=false;cancelAnimationFrame(flightRaf);flightRaf=0;renderFlight();startButton.focus();
 }
 function resumeFlight() {
  if(flightState!=='paused')return;
- flightState='running';held=false;lastFrame=performance.now();renderFlight();gameSvg.focus();flightRaf=requestAnimationFrame(gameFrame);
+ flightState=pauseFrom;held=false;lastFrame=performance.now();renderFlight();gameSvg.focus();flightRaf=requestAnimationFrame(gameFrame);
 }
 function endFlight() {
- flightState='ended';held=false;flightRaf=0;player.classList.remove('wx-flight-invulnerable');renderFlight();startButton.focus();
+ flightState='ended';held=false;flightRaf=0;countdown.hidden=true;player.classList.remove('wx-flight-invulnerable');gameSection.querySelector('.wx-flight-board').open=true;flightTone(elapsed>=45?660:196,.18);renderFlight();startButton.focus();
 }
 const taipeiLandmarks = [
  {id:'taipei101',width:58,names:{zh:'台北101',en:'Taipei 101',ja:'台北101'},points:[[.48,0],[.52,0],[.54,.1],[.65,.1],[.68,.2],[.75,.2],[.71,.33],[.79,.33],[.75,.46],[.83,.46],[.79,.59],[.87,.59],[.83,.73],[.9,.73],[.9,1],[.1,1],[.1,.73],[.17,.73],[.13,.59],[.21,.59],[.17,.46],[.25,.46],[.21,.33],[.29,.33],[.25,.2],[.32,.2],[.35,.1],[.46,.1]]},
@@ -1085,57 +1174,69 @@ function spawn() {
  const index=choices[Math.floor(Math.random()*choices.length)];
  lastLandmark=index;
  const landmark=taipeiLandmarks[index];
- const height=82+Math.random()*(mode==='challenge'?105:75);
- const top=468-height;
- const outline=landmark.points.map(([x,y])=>[x*landmark.width,y*height]);
+ const overhead=spawnCount++%4===3;
+ const height=overhead?105+Math.random()*35:82+Math.random()*(mode==='challenge'?105:75);
+ const top=overhead?74:468-height;
+ const shape=overhead?[[0,0],[1,0],[1,.85],[.86,1],[.14,1],[0,.85]]:landmark.points;
+ const outline=shape.map(([x,y])=>[x*landmark.width,y*height]);
  const group=document.createElementNS('http://www.w3.org/2000/svg','g');
  group.dataset.landmark=landmark.id;
  const title=document.createElementNS('http://www.w3.org/2000/svg','title');
- title.textContent=landmark.names[interfaceLanguage]||landmark.names.zh;
+ title.textContent=overhead?({zh:'懸掛招牌',en:'Hanging sign',ja:'吊り看板'}[interfaceLanguage]):landmark.names[interfaceLanguage]||landmark.names.zh;
  const art=document.createElementNS('http://www.w3.org/2000/svg','g');
  art.setAttribute('transform','translate(0 '+top+')');
  const silhouette=document.createElementNS('http://www.w3.org/2000/svg','polygon');
  silhouette.setAttribute('points',outline.map(point=>point.join(',')).join(' '));
- silhouette.setAttribute('fill','#64c94b');
- silhouette.setAttribute('stroke','#b7ee89');
+ silhouette.setAttribute('fill',overhead?'#a06750':'#527564');
+ silhouette.setAttribute('stroke',overhead?'#dfb481':'#a6ba96');
  silhouette.setAttribute('stroke-width','1');
  art.append(silhouette);
  for(let row=0;row<3;row++){
   const line=document.createElementNS('http://www.w3.org/2000/svg','path');
   line.setAttribute('d','M'+landmark.width*.26+' '+height*(.55+row*.14)+'h'+landmark.width*.48);
-  line.setAttribute('stroke','#235d29');line.setAttribute('stroke-width','3');
+  line.setAttribute('stroke',overhead?'#c28c64':'#283f3d');line.setAttribute('stroke-width','2');
   art.append(line);
  }
  const label=document.createElementNS('http://www.w3.org/2000/svg','text');
  label.setAttribute('x',landmark.width/2);label.setAttribute('y',height-8);
- label.setAttribute('text-anchor','middle');label.setAttribute('fill','#102b13');label.setAttribute('font-size','7');
+ label.setAttribute('text-anchor','middle');label.setAttribute('fill','#f1e5c5');label.setAttribute('font-size','7');
  label.textContent=title.textContent;art.append(label);group.append(title,art);
  obstacleRoot.appendChild(group);
- objects.push({el:group,type:'building',x:1060,y:top,w:landmark.width,outline,scored:false,hit:false});
- const stamp=document.createElementNS('http://www.w3.org/2000/svg','g'), stampY=155+Math.random()*120;
- stamp.innerHTML='<circle r="11" fill="#b6ff00" stroke="#173d2e" stroke-width="2"/><path d="M-5 0l3 4 7-8" fill="none" stroke="#173d2e" stroke-width="2"/>';
- obstacleRoot.appendChild(stamp);objects.push({el:stamp,type:'stamp',x:1140,y:stampY,w:22});
+ const edge=620+gameSvg.viewBox.baseVal.width+20;
+ objects.push({el:group,type:'building',x:edge,y:top,h:height,w:landmark.width,outline,scored:false,hit:false});
+ const stamp=document.createElementNS('http://www.w3.org/2000/svg','g'), stampY=overhead?270+Math.random()*35:Math.max(145,top-48);
+ stamp.innerHTML='<path d="M-11-8H11V-3Q6 0 11 3V8H-11V3Q-6 0-11-3Z" fill="#edd28f" stroke="#524d3a" stroke-width="1"/><path d="M3-5V5" stroke="#a17b48" stroke-width="1" stroke-dasharray="2 2"/>';
+ obstacleRoot.appendChild(stamp);objects.push({el:stamp,type:'stamp',x:edge+landmark.width+75,y:stampY,w:22});
 }function gameFrame(now) {
- if(flightState!=='running'||gameSection.hidden)return;
- const dt=Math.min(.035,(now-lastFrame)/1000);lastFrame=now;elapsed=Math.min(45,elapsed+dt);
+ if(!['running','countdown'].includes(flightState)||gameSection.hidden)return;
+ const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
+ if(flightState==='countdown'){
+  const previous=Math.ceil(countdownRemaining/.6);countdownRemaining-=dt;
+  const next=Math.max(1,Math.ceil(countdownRemaining/.6));
+  if(previous!==next){countdown.textContent=String(next);flightTone(330+next*80,.07)}
+  if(countdownRemaining<=0){flightState='running';renderFlight();flightTone(660,.12)}
+  flightRaf=requestAnimationFrame(gameFrame);return;
+ }
+ if(hitStop>0){hitStop-=dt;flightRaf=requestAnimationFrame(gameFrame);return}
+ elapsed=Math.min(45,elapsed+dt);gameSection.dataset.held=String(held);
  invulnerable=Math.max(0,invulnerable-dt);
  player.classList.toggle('wx-flight-invulnerable',invulnerable>0);
  velocity=Math.max(-230,Math.min(230,velocity+(held?-490:370)*dt));
  altitude=Math.max(114,Math.min(431,altitude+velocity*dt));
  if(altitude===114||altitude===431)velocity=0;
- player.setAttribute('transform','translate(700 '+altitude+')');
+ player.setAttribute('transform','translate(700 '+altitude+')'+(carMask?'':' rotate('+Math.max(-7,Math.min(7,velocity*.035))+')'));
  const difficulty=flightDifficulty(elapsed,mode);
  const speed=difficulty.speed;
  if(difficulty.level!==level){
    level=difficulty.level;gameSection.dataset.flightLevel=String(level);
-   toast(polishWords().level+' '+level+' · '+difficulty.multiplier.toFixed(1)+'×');
+   toast(({zh:'夜色漸深',en:'Into the night',ja:'夜が深まる'}[interfaceLanguage])+' · '+difficulty.multiplier.toFixed(1)+'×');
  }
  spawnIn-=dt;if(spawnIn<=0){spawn();spawnIn=difficulty.spawnInterval}
  for(const item of objects) {
    item.x-=speed*dt;
    item.el.setAttribute('transform','translate('+item.x+' '+(item.type==='stamp'?item.y:0)+')');
    if(item.type==='stamp'&&Math.abs(item.x-700)<40&&Math.abs(item.y-altitude)<30) {
-     item.remove=true;stamps++;combo++;maxCombo=Math.max(maxCombo,combo);
+     item.remove=true;stamps++;combo++;maxCombo=Math.max(maxCombo,combo);burstFlight(item.x,item.y,'#ead18d');flightTone(580+Math.min(4,combo)*110,.09);
      const bonus=5*Math.min(4,combo);points+=bonus;
      toast(polishWords().stamps+' +'+bonus+(combo>1?' · '+polishWords().combo+' '+combo:''));
    }
@@ -1143,7 +1244,8 @@ function spawn() {
      if(!item.hit&&!invulnerable&&carHitsBuilding(item)) {
        item.hit=true;lives--;combo=0;
        if(lives<=0){endFlight();return;}
-       invulnerable=1.8;toast(words().hit);
+       invulnerable=1.8;hitStop=.065;velocity=-100;burstFlight(700,altitude,'#d99674');flightTone(120,.15,'triangle');
+       gameSvg.classList.remove('wx-flight-hit');void gameSvg.getBoundingClientRect();gameSvg.classList.add('wx-flight-hit');toast(words().hit);
      }
      if(!item.scored&&item.x+item.w<662){item.scored=true;if(!item.hit){points+=10;cleared++;if(!feedback.textContent)toast(words().pass)}}
    }
@@ -1151,9 +1253,10 @@ function spawn() {
    if(item.x<-80)item.remove=true;
  }
  objects=objects.filter(item=>{if(item.remove)item.el.remove();return !item.remove});
+ updateFlightParticles(dt,speed);
  sceneryDistance+=speed*dt;
- for(const id of ['wx-game-fast','wx-game-mid']) {
-   const factor=id==='wx-game-fast'?.5:.18;
+ for(const id of ['wx-game-fast','wx-game-mid','wx-game-far']) {
+   const factor=id==='wx-game-fast'?.5:id==='wx-game-mid'?.18:.07;
    document.getElementById(id).setAttribute('transform','translate('+(-(sceneryDistance*factor%1600))+' 0)');
  }
  if(elapsed>toastUntil)feedback.textContent='';
@@ -1177,12 +1280,12 @@ form.addEventListener('submit',event=>{
 });
 window.addEventListener('keydown',event=>{
  if(gameSection.hidden||event.target instanceof HTMLInputElement)return;
- if(event.code==='KeyP'&&!event.repeat){event.preventDefault();if(flightState==='running')pauseFlight();else if(flightState==='paused')resumeFlight()}
- if(event.code==='Space'&&!(event.target instanceof Element && event.target.closest('button'))){event.preventDefault();if(flightState==='running')held=true;else if(!event.repeat)beginFlight()}
+ if(event.code==='KeyP'&&!event.repeat){event.preventDefault();if(['running','countdown'].includes(flightState))pauseFlight();else if(flightState==='paused')resumeFlight()}
+ if(event.code==='Space'&&!(event.target instanceof Element && event.target.closest('button'))){event.preventDefault();if(['running','countdown'].includes(flightState))held=true;else if(!event.repeat)beginFlight()}
 });
 window.addEventListener('keyup',event=>{if(event.code==='Space')held=false});
 gameSvg.addEventListener('pointerdown',event=>{
- if(event.button!==0||flightState!=='running')return;event.preventDefault();gameSvg.setPointerCapture(event.pointerId);held=true;
+ if(event.button!==0||!['running','countdown'].includes(flightState))return;event.preventDefault();gameSvg.setPointerCapture(event.pointerId);held=true;
 });
 window.addEventListener('pointerup',()=>held=false);
 gameSvg.addEventListener('pointercancel',()=>held=false);
@@ -1190,6 +1293,7 @@ window.addEventListener('blur',()=>{held=false;pauseFlight()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseFlight()});
 document.addEventListener('wx-language-change',renderFlight);
 gameSvg.addEventListener('wheel',event=>{if(!gameSection.hidden)event.preventDefault()},{passive:false});
+if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
 })();
 </script>
 <script>
