@@ -1221,10 +1221,7 @@ function spawn() {
   line.setAttribute('stroke',overhead?'#c28c64':'#283f3d');line.setAttribute('stroke-width','2');
   art.append(line);
  }
- const label=document.createElementNS('http://www.w3.org/2000/svg','text');
- label.setAttribute('x',landmark.width/2);label.setAttribute('y',height-8);
- label.setAttribute('text-anchor','middle');label.setAttribute('fill','#f1e5c5');label.setAttribute('font-size','7');
- label.textContent=title.textContent;art.append(label);group.append(title,art);
+ group.append(title,art);
  obstacleRoot.appendChild(group);
  const edge=620+gameSvg.viewBox.baseVal.width+20;
  objects.push({el:group,type:'building',x:edge,y:top,h:height,w:landmark.width,outline,scored:false,hit:false});
