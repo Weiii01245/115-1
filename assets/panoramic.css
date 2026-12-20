@@ -1,0 +1,50 @@
+#experience.wx {padding:60px 6px 4px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#experience #wx-video-toggle {min-height:44px;right:16px}
+#experience :is(#wx-progress,#wx-wheel-hint,#wx-bottom-status-bg,#wx-time-switcher,#wx-focus-description,#wx-transfer,#wx-next,.wx-trip-direction) {display:none}
+#experience #wx-trip-panel {position:absolute;margin:0;padding:0;right:auto;bottom:auto;border:0;background:none;overflow:visible;pointer-events:none;border-radius:0;z-index:2}
+#wx-trip-panel :is(button,input,.wx-trip-preview,#favorites,#route-controls,#weather-bar){pointer-events:auto}
+#wx-trip-panel .wx-trip-destination> :not(#route-controls){display:none}
+#experience #route-controls {display:flex;align-items:center;position:absolute;bottom:0;left:0;right:0;background:#0d2019ed;padding:8px 16px;gap:16px;flex-wrap:nowrap;margin:0}
+#experience #route-controls button {flex:none;min-width:96px;padding:6px 12px;min-height:40px;font-size:15px}
+#glass-seek {flex:1;min-width:0;accent-color:#b9ef8b;cursor:pointer;height:30px}
+#experience #open-favorites {position:absolute;top:4.6%;right:27%;border-radius:24px;background:#10271e;gap:8px;font-weight:600}
+#open-favorites b {color:#c3ef82}
+#weather-bar {position:absolute;right:2%;bottom:72px;display:flex;background:#10271ef2;padding:4px;border-radius:14px;gap:3px}
+#weather-bar button {background:transparent;border:none;font:23px/1 system-ui;min-width:46px;padding:6px}
+#weather-bar button[aria-pressed=true] {color:#10271e;background:#c3ef82}
+#weather-bar button:hover {outline:1px solid #c3ef82}
+#wx-trip-panel :is(.wx-trip-preview,#favorites) {position:absolute;box-sizing:border-box;bottom:72px;left:2%;margin:0;width:min(354px,44%);max-height:55%;overflow:auto;padding:15px 18px;background:#0d241aea;backdrop-filter:blur(10px);border:1px solid #87ab9380;border-radius:16px;box-shadow:0 6px 20px #08190b26;scrollbar-width:thin}
+#wx-trip-panel :is(#fold-place,#close-favorites) {position:absolute;right:8px;top:6px;width:36px;min-height:36px;background:transparent;border:0;font-size:22px}
+#wx-trip-panel h3 {margin:3px 28px 4px 0}
+#wx-trip-panel .folded {padding:10px 18px;width:auto;min-width:180px}
+#wx-trip-panel .folded :is(p,.wx-trip-actions){display:none}
+#wx-trip-panel .folded h3 {font-size:16px;margin:0 28px 0 0}
+#wx-trip-panel p:empty {display:none}
+#wx-trip-panel .wx-trip-actions :is([data-trip-speak],[data-trip-save]) {min-height:40px}
+#wx-trip-panel #favorites {top:15%;right:26%;left:auto;bottom:auto;z-index:5;background:#10271e;max-height:68%}
+#experience:has(.wx-qa-open) .wx-trip-preview {visibility:hidden}
+#experience.wx-live-video #route-controls {display:none}
+#experience.wx-live-video :is(.wx-trip-preview,#weather-bar){bottom:16px}
+@media(max-width:899px),(max-height:540px){
+ #experience.wx:not(.wx-memory-mode) {display:flex;flex-direction:column;overflow-y:auto;justify-content:flex-start}
+ #experience.wx:not(.wx-memory-mode) #wx-guide-svg {flex:none;width:100%;height:56vw;max-height:60vh;min-height:0}
+ #experience.wx:not(.wx-memory-mode) #wx-trip-panel {position:relative;inset:auto!important;width:96%!important;height:auto!important;display:flex;flex-direction:column;gap:8px;order:3;margin:8px auto 24px}
+ #experience #wx-trip-panel :is(#open-favorites,#route-controls,.wx-trip-preview,#favorites){position:relative;inset:auto;width:100%;max-height:none}
+ #experience #route-controls {border-radius:12px;gap:8px;padding:6px;box-sizing:border-box}
+ #experience #route-controls button {min-width:64px;padding:4px 8px;font-size:14px}
+ #experience #open-favorites {order:4}
+ #experience #favorites {order:5}
+ #experience:not(.wx-live-video) #weather-bar {display:none}
+ #experience.wx-live-video #weather-bar {position:static;justify-content:center}
+ #experience:not(.wx-live-video):not(.wx-memory-mode) #guide-options {display:flex;gap:8px;width:96%;margin:6px auto}
+ #experience:not(.wx-live-video) :is(#wx-language,#wx-theme-switcher){display:none}
+ #experience #guide-options select {flex:1;background:#183627;color:white;min-height:42px;border-radius:8px}
+}
+#experience.wx.wx-memory-mode {padding:60px 6px 4px}
+@media(min-width:900px) and (min-height:541px) {
+ #experience #open-favorites {top:8.25%;transform:translateY(-50%)}
+ #journey #journey-list:has(article:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:899px) {
+ #experience:not(.wx-live-video) .wx-trip-destination [data-trip-distance] {display:block;text-align:center;margin:2px;color:#c3ef82}
+}

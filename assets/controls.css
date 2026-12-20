@@ -1,0 +1,73 @@
+button, .file-button, .wx-pdf-controls a, .wx-back-home {
+  box-sizing:border-box; text-align:center; line-height:1.4;
+  align-items:center; justify-content:center;
+}
+button:not([hidden]):not(.chapters button,.stop-buttons button,.review-item,#wx-mobile-tiles button),
+.wx-pdf-controls a,.wx-back-home {display:inline-flex;gap:.4em}
+.chapters button,.stop-buttons button,.review-item {text-align:center;justify-items:center;align-content:center}
+#wx-trip-panel button,#wx-trip-panel [data-trip-saved-list] button,#journey button,
+#wx-game-section button,.top-actions button {text-align:center;align-items:center;justify-content:center;line-height:1.4}
+#wx-game-section .wx-flight-toolbar button {padding-inline:14px}
+#wx-game-section .wx-flight-card {border-radius:26px}
+.wx-flight-intro {position:relative;isolation:isolate;overflow:hidden}
+.wx-flight-intro::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 45% 61%,#b9ef8b1c,transparent 62%),
+    radial-gradient(circle,#b9ef8b45 1px,transparent 1.5px) 8px 5px/67px 63px,
+    radial-gradient(circle,#edf3e92b 1px,transparent 1.5px) 28px 0/93px 85px;
+}
+.wx-flight-intro h2 {font-weight:850;letter-spacing:.02em}
+.wx-flight-intro .wx-flight-preview > svg {grid-area:1/1;width:100%;height:100%;position:absolute;inset:0}
+.wx-flight-intro .wx-flight-preview .orbit {color:var(--flight-accent);z-index:0}
+.wx-flight-preview [data-flight-preview-car] svg {width:84px;height:22px;overflow:hidden}
+.wx-flight-preview > svg:not(.orbit) {filter:drop-shadow(0 12px 9px #020c0880)}
+.wx-flight-preview::after {display:none}
+.wx-flight-card .wx-flight-car-name {width:fit-content;margin:10px auto 0;padding:5px 18px;border:1px solid #526747;border-radius:30px}
+.wx-flight-card .wx-flight-options,.wx-flight-card .wx-flight-options button {border-radius:30px}
+#wx-game-section .wx-flight-card .wx-flight-primary,#wx-trip-panel [data-trip-speak] {
+  display:flex;position:relative;box-sizing:border-box;justify-content:center;align-items:center;
+  background:#17251f;border:1px solid #b9ef8b;border-radius:60px;
+  box-shadow:inset 0 0 0 4px #0c1713,inset 0 0 0 5px #526747;
+  padding:12px 22px;aspect-ratio:auto;min-height:54px;font-weight:700;text-indent:0;
+}
+#wx-game-section .wx-flight-card .wx-flight-primary {width:100%;min-height:66px;font-size:18px;margin:22px 0}
+.wx-flight-card button.wx-flight-primary::before,#wx-trip-panel [data-trip-speak]::before {content:none}
+#wx-game-section .wx-flight-card .wx-flight-primary:hover,#wx-trip-panel [data-trip-speak]:enabled:hover {background:#2b4126}
+#experience .wx-time-option text {dominant-baseline:central}
+#experience .wx-theme-option text {font-size:13px;letter-spacing:0}
+html:lang(en) #experience .wx-theme-option text {font-size:11px}
+@media(max-width:740px){
+  .wx-flight-intro .wx-flight-preview {min-height:125px}
+  #wx-game-section .wx-flight-card .wx-flight-primary {margin:12px 0;min-height:54px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .wx-flight-preview > svg:not(.orbit) {animation:carHover 4s ease-in-out infinite}
+  @keyframes carHover {50% {transform:translateY(-5px)}}
+}
+#wx-trip-panel .wx-trip-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#wx-trip-panel .wx-trip-actions :is([data-trip-speak],[data-trip-save]) {
+  width:100%;min-width:0;min-height:48px;padding:9px 6px;border-radius:26px;
+  font-size:14px;line-height:1.35;text-align:center
+}
+#wx-mobile-tiles .wx-mobile-game svg {width:78px;height:24px;background:transparent}
+#experience .wx-theme-option text,#experience .wx-lang-option text {text-shadow:none}
+[hidden] {display:none!important}
+@media(max-width:740px){
+  #wx-game-section .wx-flight-toolbar button {padding-inline:6px;white-space:nowrap;font-size:12px;min-height:40px}
+}
+#wx-landing .wx-car-entry text {fill:#15271b;font:800 21px system-ui;stroke:none;filter:none}
+#wx-mobile-tiles button.wx-mobile-game {display:flex;flex-direction:column;gap:0;background:transparent;border:0;box-shadow:none;padding:0 16px;font-size:20px}
+#wx-mobile-tiles button.wx-mobile-game svg {width:104px;height:40px}
+#experience #wx-guide-back.window-return,#back.window-return,#wx-project-book .window-return {
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  width:128px;height:44px;flex:none;margin:0;padding:0;white-space:nowrap;
+  font:600 15px/1.4 system-ui,"Microsoft JhengHei",sans-serif;letter-spacing:.02em;
+  background:#10271e;color:#f7fcf8;border:1px solid #638877;border-radius:8px;
+  text-decoration:none;cursor:pointer;box-shadow:none
+}
+#experience #wx-guide-back.window-return {top:12px;left:16px}
+body:has(#back.window-return) .topbar {padding:12px 16px;max-width:none}
+#wx-project-book {padding:12px 16px}
+#wx-project-book .wx-book-header {justify-content:space-between;margin:0}
+#experience #wx-guide-back.window-return:hover,#back.window-return:hover,#wx-project-book .window-return:hover {background:#254a37}
+@media(max-width:480px){#wx-project-book .wx-book-instruction {display:none}}

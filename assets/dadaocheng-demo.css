@@ -682,3 +682,17 @@ dialog::backdrop {
   color: var(--muted);
   font-size: 13px;
 }
+.phone-notification small,.phone-notification figcaption,.route-map small,#pair-status,.review-item p,.phone-note {font-size:14px;line-height:1.65}
+#pair-links a,.phone-notification a {overflow-wrap:anywhere;min-height:44px;align-items:center}
+button,.stop-buttons button,.phone-notification button,input {min-height:44px}
+:focus-visible {outline:3px solid #ffd872;outline-offset:3px}
+@media(max-width:760px){
+  dialog {max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+  input {font-size:16px;min-width:0}
+}
+@media(max-width:560px){
+  .topbar .top-actions {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .top-actions button,.top-actions select {font-size:14px;min-width:0;min-height:44px;justify-content:center}
+  .stop-buttons {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stop-buttons button {font-size:14px}
+}

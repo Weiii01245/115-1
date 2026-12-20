@@ -239,6 +239,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('pagehide', pause);
   document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !document.fullscreenElement) { $('back').click(); return; }
     if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('button,a,input,select,textarea')) return;
     if (event.code === 'Space') {
       event.preventDefault();

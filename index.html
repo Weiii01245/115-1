@@ -175,17 +175,6 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 .wx-game-message.wx-visible { opacity: 1 }
 .wx-blink { animation: wx-flash .1s steps(1) 1 }
 @keyframes wx-flash { 50% { opacity: .4 } }
-#wx-memory-screen { opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .55s cubic-bezier(.2,.8,.2,1); transform: translateX(460px) }
-#wx-memory-screen.wx-memory-visible { opacity: 1; pointer-events: auto; transform: translateX(0) }
-#wx-memory-screen .wx-memory-card { fill: var(--ink); fill-opacity: .92 }
-#wx-memory-screen .wx-memory-title { fill: var(--wx-ink); font-size: 17px; font-weight: 700 }
-#wx-memory-screen .wx-memory-copy { fill: var(--wx-ink); font-size: 12px }
-#wx-memory-screen .wx-memory-time { fill: var(--wx-hud); font-size: 10px }
-#wx-memory-screen .wx-memory-heading { fill: var(--wx-ink); font-size: 18px; font-weight: 700 }
-#wx-memory-screen .wx-memory-action rect { fill: var(--wx-night); stroke: var(--wx-hud); stroke-width: 1 }
-#wx-memory-screen .wx-memory-action text { fill: var(--wx-ink); font-size: 12px }
-#wx-memory-screen .wx-memory-action.wx-memory-flash rect { animation: wx-memory-flash .24s ease-out }
-@keyframes wx-memory-flash { 50% { stroke: var(--wx-ink); stroke-width: 3 } }
 
 /* 8. 響應式與 reduced-motion */
 @media (max-width: 899px) {
@@ -307,14 +296,12 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 #wx-landing.wx-landing-seen { animation: none }
 @keyframes wx-first-landing { from { opacity: .35 } }
 @media (prefers-reduced-motion: reduce) { #wx-landing { animation: none } }
-#experience:not(.wx-live-video) #wx-status, #experience #wx-memory-heading { fill: #d9f2df !important; stroke: none; filter: none; text-shadow: 0 0 3px #fff }
+#experience:not(.wx-live-video) #wx-status { fill: #d9f2df !important; stroke: none; filter: none; text-shadow: 0 0 3px #fff }
 .wx-entry-title { fill: #f0faf2; font-size: 15px; font-weight: 650; pointer-events: none }
 .wx-entry-play { fill: white; stroke: #101d14; stroke-width: 6; paint-order: stroke fill; font-size: 40px; pointer-events: none }
 [data-window="2"]:is(:hover,:focus-visible) .wx-entry-play { fill: #d5ff78 }
-.wx-car-entry > rect { fill: #15271b; fill-opacity: .75; stroke: #6a8d72; stroke-width: 1 }
 .wx-car-entry text { fill: #d9f2df; font-size: 12px; font-weight: 700; opacity: 1; pointer-events: none }
 .wx-car-entry:is(:hover,:focus-visible) text { opacity: 1 }
-.wx-car-entry:is(:hover,:focus-visible) > rect { stroke: #d9f2df; stroke-width: 2 }
 .wx-mobile-game { display: block; margin: 12px auto; padding: 8px 14px }
 #wx-game-section { position: relative; box-sizing: border-box; padding: 54px clamp(12px, 2vw, 32px) 12px; background: var(--wx-night) }
 .wx-game-back { background: #101d14; border: 1px solid #758397; border-radius: 5px; color: white; cursor: pointer }
@@ -414,12 +401,11 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 .wx-time-evening { --sky: #19251a; --bldg: #3e513b; --bldg-far: #2d3d29; --road: #11190f }
 .wx-time-rain { --sky: #14231c; --bldg: #304d3d; --bldg-far: #233c2f; --road: #101b15 }
 .wx-text, #wx-marker-layer text { fill: #eef8ef; color: #eef8ef; text-shadow: none; filter: none }
-#experience:not(.wx-live-video) #wx-status, #experience #wx-memory-heading { fill: #eef8ef !important; text-shadow: none }
+#experience:not(.wx-live-video) #wx-status { fill: #eef8ef !important; text-shadow: none }
 .wx-hud-text, .wx-hud-small, .wx-lang-option text { fill: #eef8ef; filter: none }
 .wx-light-text { fill: #eef8ef !important }
 .wx-entry-bar { fill: #101d14; stroke: #4d7257; stroke-width: .7 }
 .wx-cabin-floor { fill: #080f0a }
-.wx-car-entry > rect { fill: #15271b; stroke: #6a8d72 }
 .wx-car-entry text { fill: #d7f4df }
 .wx-theme-option > rect:first-child, .wx-time-option > rect:first-child { fill: #101d14; fill-opacity: .96; stroke: #668871; stroke-width: 1 }
 .wx-theme-option text, .wx-time-option text { fill: #eef8ef !important; stroke: none; filter: none }
@@ -427,9 +413,6 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 .wx-theme-option.wx-selected > rect:first-child, .wx-time-option.wx-selected > rect:first-child { stroke: #b6ff00; fill: #213e28 }
 .wx-theme-option:hover > rect:first-child, .wx-time-option:hover > rect:first-child { fill: #2c4f35 }
 .wx-classmate-icon { pointer-events: none }
-.wx-memory-card { fill: #14271b; stroke: #557760 }
-.wx-memory-copy, .wx-memory-meta, .wx-memory-title, .wx-memory-action text { fill: #eef8ef !important; stroke: none; filter: none }
-.wx-memory-action rect { fill: #1b3424; stroke: #63816c }
 .wx-book-extra { background: #0a120d }
 .wx-flight-card button.wx-flight-primary, #wx-trip-panel [data-trip-speak] {
  background-color: #0b150e;
@@ -491,7 +474,6 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 #experience.wx-time-rain { --sky:#b7ccd7; --bldg:#8197a7; --bldg-far:#a3b8c6; --road:#4f6270 }
 #experience:not(.wx-live-video) #wx-status,
 #experience:not(.wx-live-video) #wx-marker-layer text,
-#experience #wx-memory-heading { fill:#182638 !important; text-shadow:0 0 3px #ffffffbb }
 #wx-landing .wx-glass-copy .wx-text { fill:#182638; color:#182638; text-shadow:0 0 2px #ffffff99 }
 #wx-game-section { --sky:#101c14; --bldg:#2d4936; --bldg-far:#203528; --road:#101a12 }
 .wx-flight-stage { position:absolute; top:67px; left:12px; right:12px; height:3px; background:#27402f; overflow:hidden; border-radius:3px }
@@ -506,10 +488,13 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 </style>
 <link rel="stylesheet" href="assets/flight-polish.css?v=night-1">
 <link rel="stylesheet" href="assets/flight-studio.css?v=team-1">
+<link rel="stylesheet" href="assets/guide-access.css?v=glass3">
+<link rel="stylesheet" href="assets/controls.css?v=glass3">
+<link rel="stylesheet" href="assets/panoramic.css?v=glass3">
 </head>
 <body>
 <section id="wx-landing" class="wx" aria-label="窗知互動車窗專案">
-<div class="wx-language-mobile wx-mob"><button id="wx-mobile-lang" class="wx-text wx-small" style="background:none;border:0;color:var(--wx-ink)">繁中 ▾</button></div>
+<div class="wx-language-mobile wx-mob"><strong>窗知　ClearCue</strong><button id="wx-mobile-lang" class="wx-text wx-small" style="background:none;border:0;color:var(--wx-ink)">繁中 ▾</button></div>
 <svg id="wx-landing-svg" class="wx-svg wx-desktop" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="窗知三片車窗互動首頁">
 <defs>
 <g id="wx-cabin-seats">
@@ -554,8 +539,8 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
   <text x="1301" y="289" class="wx-project-hint-detail">點擊全螢幕翻閱</text>
 </g></g>
 </g>
-<g class="wx-window wx-car-entry" data-game-entry role="button" tabindex="0" aria-label="飛行模式遊戲"><rect x="720" y="5" width="160" height="65" rx="8"/><g transform="translate(800 25) scale(.62)"><path d="M-62 5h124v34H-62z" fill="var(--wx-seat-hi)"/><path d="M-35 5l21-30h44L48 5z" fill="var(--wx-bldg)"/><circle cx="-34" cy="42" r="11" fill="var(--wx-night)"/><circle cx="35" cy="42" r="11" fill="var(--wx-night)"/><path d="M-72 58h145" fill="none" stroke="var(--wx-hud)" stroke-width="2"/></g><text x="800" y="66" text-anchor="middle">飛行模式</text></g>
-<g id="wx-hud-fixed"><g id="wx-language" role="button" tabindex="0" aria-label="切換語言"><text id="wx-lang-current" x="1390" y="42" class="wx-text wx-small">繁中 ▾</text></g><g id="wx-lang-menu" class="wx-lang-menu"><g class="wx-lang-option wx-selected" data-lang="zh"><rect x="1370" y="48" width="120" height="30" fill="transparent"/><text x="1390" y="70" class="wx-text wx-small">繁中</text></g><g class="wx-lang-option" data-lang="en"><rect x="1370" y="78" width="120" height="30" fill="transparent"/><text x="1390" y="100" class="wx-text wx-small">EN</text></g><g class="wx-lang-option" data-lang="ja"><rect x="1370" y="108" width="120" height="30" fill="transparent"/><text x="1390" y="130" class="wx-text wx-small">日本語</text></g></g><text x="32" y="690" class="wx-text wx-small">此為概念原型</text></g>
+<g class="wx-window wx-car-entry" data-game-entry role="button" tabindex="0" aria-label="飛行模式遊戲"><rect x="720" y="5" width="160" height="65" fill="transparent"/><g transform="translate(748 6)"><svg width="104" height="40" viewBox="0 0 104 40" aria-hidden="true"><path fill="#40684c" d="M2 14h17L36 4h30l18 12 16 4 3 11H2Z"/><path fill="#15271b" d="M27 15 39 7h10v8zm26 0V7h11l13 8Z"/><path fill="#8ecb65" d="M2 17h77l21 4 2 5H2Z"/><path fill="#eef8ef" d="M90 21h10l1 4h-7Z"/><path fill="#15271b" d="M2 27h100v5H2Z"/><circle cx="22" cy="31" r="8" fill="#0c1517"/><circle cx="82" cy="31" r="8" fill="#0c1517"/><circle cx="22" cy="31" r="3" fill="#9fb4c7"/><circle cx="82" cy="31" r="3" fill="#9fb4c7"/></svg></g><text x="800" y="58" dominant-baseline="central" text-anchor="middle">?</text></g>
+<g id="wx-hud-fixed"><g id="wx-language" role="button" tabindex="0" aria-label="切換語言"><rect x="1370" y="17" width="120" height="31" rx="6" fill="#10271e"/><text id="wx-lang-current" x="1430" y="32.5" text-anchor="middle" dominant-baseline="central" class="wx-text wx-small">繁中 ▾</text></g><g id="wx-lang-menu" class="wx-lang-menu"><g class="wx-lang-option wx-selected" data-lang="zh"><rect x="1370" y="48" width="120" height="30" fill="transparent"/><text x="1430" y="63" text-anchor="middle" dominant-baseline="central" class="wx-text wx-small">繁中</text></g><g class="wx-lang-option" data-lang="en"><rect x="1370" y="78" width="120" height="30" fill="transparent"/><text x="1430" y="93" text-anchor="middle" dominant-baseline="central" class="wx-text wx-small">EN</text></g><g class="wx-lang-option" data-lang="ja"><rect x="1370" y="108" width="120" height="30" fill="transparent"/><text x="1430" y="123" text-anchor="middle" dominant-baseline="central" class="wx-text wx-small">日本語</text></g></g><text x="32" y="690" class="wx-text wx-small">此為概念原型</text></g>
 <path d="M0 545H1600V720H0Z" class="wx-cabin-floor" aria-hidden="true"/>
 <path d="M1280 522h182v10h-19v60h-10v-60h-153z" fill="var(--wx-rail)" aria-hidden="true" pointer-events="none"/>
 <use href="#wx-cabin-seats" transform="translate(0 36) scale(1.25 .95)" aria-hidden="true" pointer-events="none"/>
@@ -565,35 +550,47 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 </svg>
 <img class="wx-landing-logo" src="assets/logo.png" alt="窗知 LOGO">
 <div class="wx-mobile wx-mob" id="wx-mobile-tiles">
-<div class="wx-pane"><svg viewBox="0 0 760 720" xmlns="http://www.w3.org/2000/svg" data-mobile-window="1"><rect width="760" height="720" fill="var(--wx-sky)"/><use href="#wx-city" x="0"/><g class="wx-window" data-window="1" role="button" tabindex="0" aria-label="進入看見窗外"><rect x="68" y="78" width="624" height="494" fill="transparent"/><rect x="68" y="78" width="624" height="38" fill="var(--wx-frame)"/><rect x="68" y="534" width="624" height="38" fill="var(--wx-frame)"/><rect x="68" y="78" width="38" height="494" fill="var(--wx-frame)"/><rect x="654" y="78" width="38" height="494" fill="var(--wx-frame)"/><rect x="106" y="116" width="548" height="418" class="wx-panel"/><path d="M106 128h2v30h-2z" class="wx-line"/><text x="130" y="151" class="wx-text wx-title" data-i18n="window1Title">01 · 看見窗外</text><text x="140" y="300" class="wx-text wx-title" data-i18n="window1Distance">霞海城隍廟 · 120 m</text><rect x="106" y="458" width="548" height="60" class="wx-panel"/><path d="M106 458h2v60h-2z" class="wx-line"/><text x="130" y="495" class="wx-text wx-small" data-i18n="window1Hint">點擊進入 · 滾動探索沿途景點</text><text x="92" y="583" class="wx-text wx-small">窗知 · 車窗裡的城市</text></g><use href="#wx-cabin-seats" transform="translate(0 298) scale(.76 .586)" aria-hidden="true" pointer-events="none"/></svg></div>
-<div class="wx-pane"><svg viewBox="0 0 760 720" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="720" fill="var(--wx-sky)"/><g class="wx-window" data-window="2" role="button" tabindex="0" aria-label="進入大稻埕路線展示"><rect x="68" y="78" width="624" height="494" fill="var(--wx-frame)"/><image href="assets/street-poster.jpg" x="106" y="140" width="548" height="365" preserveAspectRatio="xMidYMid meet"/><rect x="106" y="116" width="548" height="42" rx="4" fill="#101d14"/><text x="128" y="145" class="wx-entry-title" style="font-size:24px">02 · 實拍導覽</text><text x="380" y="344" text-anchor="middle" class="wx-entry-play" aria-hidden="true">▶</text></g></svg></div>
-<div class="wx-pane"><svg viewBox="0 0 760 720" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="720" fill="var(--wx-sky)"/><rect x="68" y="78" width="624" height="494" fill="var(--wx-frame)"/><rect x="106" y="116" width="548" height="418" class="wx-panel"/><image data-project-cover href="assets/window-2-pdf/page-01.jpg" x="116" y="125" width="528" height="340" role="img" aria-label="窗知簡報，第 1 頁"/>
-<foreignObject x="116" y="478" width="528" height="42">
-  <div xmlns="http://www.w3.org/1999/xhtml" class="wx-pdf-controls">
-    <button type="button" data-open-project aria-haspopup="dialog">翻閱簡報 ↗</button>
-  </div>
-</foreignObject></svg></div>
-<button class="wx-mobile-game" type="button" data-game-entry>飛行模式</button></div>
+<button type="button" class="wx-window" data-window="1"><img src="assets/yongle-market.png" alt=""><span data-i18n="window1Title">01 · 看見窗外</span></button>
+<button type="button" class="wx-window" data-window="2"><img src="assets/dadaocheng-footage.jpg" alt=""><span>02 · 實拍導覽</span></button>
+<button type="button" data-open-project aria-haspopup="dialog"><img src="assets/window-2-pdf/page-01.jpg" alt=""><span>03 · 專案簡報</span></button>
+<button class="wx-mobile-game" type="button" data-game-entry aria-label="飛行模式遊戲"><svg width="104" height="40" viewBox="0 0 104 40" aria-hidden="true"><path fill="#40684c" d="M2 14h17L36 4h30l18 12 16 4 3 11H2Z"/><path fill="#15271b" d="M27 15 39 7h10v8zm26 0V7h11l13 8Z"/><path fill="#8ecb65" d="M2 17h77l21 4 2 5H2Z"/><path fill="#eef8ef" d="M90 21h10l1 4h-7Z"/><path fill="#15271b" d="M2 27h100v5H2Z"/><circle cx="22" cy="31" r="8" fill="#0c1517"/><circle cx="82" cy="31" r="8" fill="#0c1517"/><circle cx="22" cy="31" r="3" fill="#9fb4c7"/><circle cx="82" cy="31" r="3" fill="#9fb4c7"/></svg><span>?</span></button></div>
 </section>
 <section id="wx-dadaocheng-section" class="wx-route" hidden><iframe id="wx-dadaocheng-frame" title="窗知大稻埕路線展示" allow="autoplay; fullscreen; serial" style="display:block;border:0;width:100%;height:100%"></iframe></section>
 <section id="wx-guide-section" class="wx-route" hidden>
 <div id="experience" class="wx" tabindex="0" aria-label="窗知遊覽車右側車窗互動體驗">
-    <a class="wx-back-home" href="#" id="wx-guide-back" aria-label="回到車廂">← 回到車廂</a>
+    <a class="wx-back-home window-return" href="#" id="wx-guide-back">← 回到車窗</a>
     <button id="wx-video-toggle" type="button" aria-pressed="false">實拍版</button>
     <div class="wx-video-jumps" aria-label="實拍標記跳轉">
       <button type="button" data-cue-jump="glasses">00:00 · 陸地眼鏡</button>
       <button type="button" data-cue-jump="building">00:08 · 施工中場域</button>
     </div>
+
+    <section hidden tabindex="-1" id="journey" aria-labelledby="journey-title">
+      <header><span>ClearCue　/　大稻埕</span><h2 id="journey-title"></h2></header>
+      <div id="journey-list"></div>
+      <footer><button id="journey-save"></button><button id="journey-copy"></button>
+        <button id="journey-again"></button><button id="journey-home"></button></footer>
+      <div role="status"></div>
+    </section>
+    <div id="guide-options">
+      <select aria-label="主題" id="guide-theme"></select>
+      <select aria-label="時段與天氣" id="guide-time"></select>
+      <select aria-label="Language" id="guide-lang"><option value="zh">繁中</option><option value="en">English</option><option value="ja">日本語</option></select>
+    </div>
+    <div id="mobile-stops"></div>
     <aside id="wx-trip-panel" aria-label="行程與景點資訊">
+      <button id="open-favorites" aria-expanded="false" aria-controls="favorites">♡ <span data-trip-label="saved">我的收藏</span> <b>0</b></button>
+      <div id="weather-bar"><button data-weather="day">☀︎</button><button data-weather="evening">☾</button><button data-weather="rain">☂︎</button></div>
       <div class="wx-trip-destination">
         <span data-trip-label="destination">本趟終點</span>
         <h2 data-trip-destination>大稻埕碼頭</h2>
         <p data-trip-distance></p>
         <div class="wx-trip-meter" role="progressbar" aria-label="示範行程進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         <small data-trip-label="demo">示範路線 · 依影片與時間軸呈現</small>
+        <div id="route-controls"><button id="route-prev"></button><input type="range" min="0" max="30" step="0.05" value="0" id="glass-seek" aria-label="行程進度"><button id="route-next"></button></div>
       </div>
       <section class="wx-trip-preview" aria-label="景點介紹">
-        <span class="wx-trip-phase" data-trip-phase></span>
+        <button id="fold-place" aria-label="收合景點介紹" aria-expanded="true">−</button><span class="wx-trip-phase" data-trip-phase></span>
         <h3 data-trip-name></h3>
         <p data-trip-description></p>
         <p class="wx-trip-direction" data-trip-direction></p>
@@ -603,7 +600,7 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
         </div>
         <p class="wx-trip-feedback" data-trip-feedback role="status"></p>
       </section>
-      <section class="wx-trip-saved">
+      <section id="favorites" hidden class="wx-trip-saved"><button id="close-favorites" aria-label="關閉">×</button>
         <h3 data-trip-label="saved">我的收藏</h3>
         <p data-trip-empty>沿途收藏的景點會放在這裡。</p>
         <div data-trip-saved-list></div>
@@ -614,7 +611,7 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
       <desc id="wx-desc">扁平插畫風格的遊覽車車窗。滾動滑鼠滾輪可探索三十秒街景時間軸。</desc>
       <defs>
         <clipPath id="wx-glass" clipPathUnits="userSpaceOnUse">
-          <path d="M420 60H1060V448H420Z M1084 60H1158V446H1084Z"/>
+          <path d="M420 60H1158V448H420Z"/>
         </clipPath>
         <clipPath id="wx-rain-safe" clipPathUnits="userSpaceOnUse"><rect x="420" y="336" width="260" height="54"/></clipPath>
         <filter id="wx-grayscale"><feColorMatrix type="saturate" values="0"/></filter>
@@ -690,34 +687,31 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 
       <g id="wx-interior">
         <rect x="400" y="40" width="20" height="440" fill="var(--wx-frame)"/>
-        <rect x="1060" y="40" width="24" height="440" fill="var(--wx-frame)"/>
         <rect x="1158" y="40" width="22" height="440" fill="var(--wx-frame)"/>
         <rect x="420" y="40" width="738" height="20" fill="var(--wx-frame)"/>
         <rect x="420" y="448" width="738" height="24" fill="var(--wx-frame)"/>
         <rect x="398" y="60" width="4" height="388" fill="var(--wx-seat-hi)"/>
-        <rect x="1060" y="60" width="5" height="388" fill="var(--wx-seat)"/>
-        <rect x="1081" y="60" width="4" height="386" fill="var(--wx-seat-hi)"/>
         <rect x="1157" y="60" width="4" height="386" fill="var(--wx-seat)"/>
 
       </g>
 
       <g id="wx-hud-fixed">
         <rect id="wx-bottom-status-bg" x="420" y="428" width="640" height="20" rx="3"/>
-        <text id="wx-status" class="wx-hud-text wx-memory-hide" x="448" y="98">28.8 km/h · 大稻埕碼頭 136 m</text>
+        <text id="wx-status" class="wx-hud-text wx-memory-hide" x="448" y="98">28.8 km/h · 大稻埕碼頭 184 m</text>
         <text id="wx-open-alert" class="wx-open-alert wx-memory-hide" x="448" y="98">開門中 · 注意右後方來車</text>
 
         <g id="wx-language" role="button" tabindex="0" aria-label="切換導覽語言">
-          <text id="wx-language-current" class="wx-hud-small" x="982" y="98">繁中　▾</text>
+          <rect x="970" y="78" width="88" height="28" rx="6" fill="#10271e"/><text id="wx-language-current" class="wx-hud-small" x="1014" y="92" text-anchor="middle" dominant-baseline="central">繁中　▾</text>
           <g id="wx-language-menu" class="wx-fade" aria-hidden="true">
-            <g class="wx-lang-option wx-selected" data-wx-lang="zh" tabindex="0" role="button"><rect x="955" y="108" width="76" height="24"/><text x="963" y="126">繁中</text></g>
-            <g class="wx-lang-option" data-wx-lang="en" tabindex="0" role="button"><rect x="955" y="133" width="76" height="24"/><text x="963" y="151">EN</text></g>
-            <g class="wx-lang-option" data-wx-lang="ja" tabindex="0" role="button"><rect x="955" y="158" width="76" height="24"/><text x="963" y="176">日本語</text></g>
+            <g class="wx-lang-option wx-selected" data-wx-lang="zh" tabindex="0" role="button"><rect x="970" y="108" width="88" height="24"/><text x="1014" y="120" text-anchor="middle" dominant-baseline="central">繁中</text></g>
+            <g class="wx-lang-option" data-wx-lang="en" tabindex="0" role="button"><rect x="970" y="133" width="88" height="24"/><text x="1014" y="145" text-anchor="middle" dominant-baseline="central">EN</text></g>
+            <g class="wx-lang-option" data-wx-lang="ja" tabindex="0" role="button"><rect x="970" y="158" width="88" height="24"/><text x="1014" y="170" text-anchor="middle" dominant-baseline="central">日本語</text></g>
           </g>
         </g>
-        <g id="wx-theme-switcher" aria-label="主題路線">
-          <g class="wx-theme-option wx-selected" data-theme="heritage" role="button" tabindex="0" aria-pressed="true"><rect x="950" y="194" width="90" height="30"/><rect class="wx-theme-selected-line" x="950" y="222" width="90" height="2"/><svg class="wx-classmate-icon" x="956" y="198" width="21" height="21" viewBox="555 135 810 810" aria-hidden="true"><image href="assets/classmate-ui/info.png" width="1920" height="1080"/></svg><text x="984" y="214" data-theme-label="heritage">古蹟</text></g>
-          <g class="wx-theme-option" data-theme="food" role="button" tabindex="0" aria-pressed="false"><rect x="950" y="226" width="90" height="30"/><rect class="wx-theme-selected-line" x="950" y="254" width="90" height="2"/><svg class="wx-classmate-icon" x="956" y="230" width="21" height="21" viewBox="500 125 760 885" aria-hidden="true"><image href="assets/classmate-ui/food.png" width="1920" height="1080"/></svg><text x="984" y="246" data-theme-label="food">美食</text></g>
-          <g class="wx-theme-option" data-theme="photo" role="button" tabindex="0" aria-pressed="false"><rect x="950" y="258" width="90" height="30"/><rect class="wx-theme-selected-line" x="950" y="286" width="90" height="2"/><svg class="wx-classmate-icon" x="956" y="262" width="21" height="21" viewBox="515 155 890 770" aria-hidden="true"><image href="assets/classmate-ui/photo.png" width="1920" height="1080"/></svg><text x="984" y="278" data-theme-label="photo">拍照</text></g>
+        <g id="wx-theme-switcher" transform="translate(105 -64)" aria-label="主題路線">
+          <g class="wx-theme-option wx-selected" data-theme="heritage" role="button" tabindex="0" aria-pressed="true"><rect x="950" y="194" width="90" height="30"/><rect class="wx-theme-selected-line" x="950" y="222" width="90" height="2"/><svg class="wx-classmate-icon" x="956" y="198" width="21" height="21" viewBox="555 135 810 810" aria-hidden="true"><image href="assets/classmate-ui/info.png" width="1920" height="1080"/></svg><text x="1008" y="209" text-anchor="middle" dominant-baseline="central" data-theme-label="heritage">古蹟</text></g>
+          <g class="wx-theme-option" data-theme="food" role="button" tabindex="0" aria-pressed="false"><rect x="950" y="226" width="90" height="30"/><rect class="wx-theme-selected-line" x="950" y="254" width="90" height="2"/><svg class="wx-classmate-icon" x="956" y="230" width="21" height="21" viewBox="500 125 760 885" aria-hidden="true"><image href="assets/classmate-ui/food.png" width="1920" height="1080"/></svg><text x="1008" y="241" text-anchor="middle" dominant-baseline="central" data-theme-label="food">美食</text></g>
+          <g class="wx-theme-option" data-theme="photo" role="button" tabindex="0" aria-pressed="false"><rect x="950" y="258" width="90" height="30"/><rect class="wx-theme-selected-line" x="950" y="286" width="90" height="2"/><svg class="wx-classmate-icon" x="956" y="262" width="21" height="21" viewBox="515 155 890 770" aria-hidden="true"><image href="assets/classmate-ui/photo.png" width="1920" height="1080"/></svg><text x="1008" y="273" text-anchor="middle" dominant-baseline="central" data-theme-label="photo">拍照</text></g>
         </g>
         <g id="wx-time-switcher" role="group" aria-label="時段模式">
           <g class="wx-time-option wx-selected" data-time="day" role="button" tabindex="0" aria-pressed="true"><rect x="950" y="300" width="62" height="25" rx="2"/><rect class="wx-time-selected-line" x="950" y="323" width="62" height="2"/><text x="981" y="312.5">白天</text></g>
@@ -743,15 +737,15 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
       <g id="wx-qa-ui" aria-label="互動問答" clip-path="url(#wx-glass)">
         <g id="wx-qa-questions"></g>
         <g id="wx-qa-answer" aria-live="polite"><rect id="wx-qa-answer-bg" x="420" y="342" width="260" height="96"/><rect x="420" y="342" width="2" height="96" fill="var(--wx-hud)"/><text id="wx-qa-answer-copy" x="430" y="356"></text><text id="wx-qa-source" x="430" y="429"></text></g>
-        <g id="wx-qa-entry" role="button" tabindex="0" aria-expanded="false"><rect x="952" y="421" width="98" height="23" rx="4"/><text id="wx-qa-entry-label" x="1001" y="437" text-anchor="middle">問問這附近 ▸</text></g>
+        <g id="wx-qa-entry" transform="translate(95 -166)" role="button" tabindex="0" aria-expanded="false"><rect x="952" y="421" width="98" height="23" rx="4"/><text id="wx-qa-entry-label" x="1001" y="432.5" dominant-baseline="central" text-anchor="middle">問問這附近 ▸</text></g>
       </g>
-      <g id="wx-memory-screen" aria-hidden="true"><text id="wx-memory-heading" class="wx-memory-heading" x="430" y="137">這趟的旅行記憶</text><g id="wx-memory-cards"></g><g id="wx-memory-actions"><g class="wx-memory-action" role="button" tabindex="0"><rect x="450" y="420" width="180" height="24"/><text x="493" y="436">儲存到手機</text></g><g class="wx-memory-action" role="button" tabindex="0"><rect x="650" y="420" width="130" height="24"/><text x="693" y="436">分享</text></g><g class="wx-memory-action" role="button" tabindex="0"><rect x="800" y="420" width="230" height="24"/><text x="840" y="436">附近餐廳 · 預訂</text></g></g></g>
+
       <g id="wx-debug-frames" aria-hidden="true"></g>
     </svg>
   </div>
 </section>
 <section id="wx-game-section" class="wx-route" hidden>
-<button class="wx-back-home wx-back wx-game-back" type="button">← 回到車廂</button>
+<button class="wx-back-home wx-back wx-game-back" type="button">← 回到車窗</button>
 <div class="wx-flight-toolbar">
   <div><strong data-flight-title>城市飛行挑戰</strong><span data-flight-hud></span></div>
   <button type="button" data-flight-sound aria-pressed="true">音效 開</button>
@@ -762,8 +756,18 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
     <div class="wx-flight-intro">
       <img class="wx-flight-wordmark" src="assets/logo.png" alt="窗知 ClearCue" width="100" height="65">
       <h2 data-flight-heading>把城市風景變成你的分數</h2>
-      <div class="wx-flight-preview" aria-hidden="true"><svg viewBox="-65 -45 130 90"><g data-flight-preview-car></g></svg></div>
-      <p class="wx-flight-car-name" data-flight-car-name>窗知小巴</p>
+      <div class="wx-flight-preview" aria-hidden="true">
+        <svg class="orbit" viewBox="0 0 360 180" fill="none">
+          <g stroke="currentColor" transform="rotate(-12 180 90)">
+            <ellipse cx="180" cy="90" rx="172" ry="58" opacity=".55"/>
+            <ellipse cx="180" cy="90" rx="160" ry="49" opacity=".38" stroke-dasharray="3 6"/>
+            <path d="M8 90A172 58 0 0 0 103 142M251 37A172 58 0 0 1 352 90" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="65" cy="47" r="6" fill="currentColor"/><circle cx="290" cy="135" r="4" fill="currentColor"/>
+          </g>
+          <path fill="currentColor" d="M103 8q1 12 13 13-12 1-13 13-1-12-13-13 12-1 13-13M318 94q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10M47 87l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z"/>
+          <circle cx="230" cy="168" r="2" fill="currentColor"/>
+        </svg><svg viewBox="-53 -24 106 48"><g data-flight-preview-car></g></svg></div>
+      <p class="wx-flight-car-name" data-flight-car-name>特斯拉</p>
       <div class="wx-flight-summary" data-flight-result role="status"></div>
     </div>
     <div class="wx-flight-panel">
@@ -803,6 +807,7 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 <svg id="wx-game-svg" class="wx-svg" viewBox="620 74 420 394" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="飛行模式遊戲">
 <defs>
   <clipPath id="wx-glass-all"><rect x="620" y="74" width="1100" height="394"/></clipPath>
+  <linearGradient id="wx-day-sky" x2="0" y2="1"><stop stop-color="#85c7ca"/><stop offset=".75" stop-color="#f7ebbe"/></linearGradient>
   <linearGradient id="wx-night-sky" x2="0" y2="1"><stop stop-color="#172e3f"/><stop offset="1" stop-color="#44605e"/></linearGradient>
   <pattern id="wx-far-houses" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M0 200V74h44V40h19V88h55V61h49v48h33v91Z" fill="#2b454f"/><path d="M11 95h5m13 0h5m49 15h5m20 0h5m19-25h5m14 0h5m-113 45h5m15 0h5" stroke="#c7c19b" stroke-width="3" opacity=".35"/></pattern>
   <pattern id="wx-near-houses" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M0 200V114l20-12 20 12v86m0 0V85h65v115m0 0V105h39V68h37v132m0 0V128h19v72" fill="#36544f" stroke="#57756a" stroke-width="1"/><path d="M50 104h13v19H50zm25 0h14v19H75zm-25 37h13v19H50zm25 0h14v19H75zm80-52h14v17h-14zm0 34h14v17h-14z" fill="#baa974" opacity=".55"/></pattern>
@@ -810,22 +815,22 @@ html, body { margin: 0; min-height: 100%; background: var(--wx-night); font-fami
 <g id="wx-scene-two" class="wx-game-art">
   <rect x="620" y="74" width="1100" height="394" fill="url(#wx-night-sky)"/>
   <g clip-path="url(#wx-glass-all)">
-    <g fill="#d5deca" opacity=".6"><circle cx="742" cy="123" r="1"/><circle cx="875" cy="157" r="1.2"/><circle cx="1124" cy="109" r="1"/><circle cx="1274" cy="175" r="1"/><circle cx="1455" cy="121" r="1.3"/></g>
-    <circle cx="996" cy="133" r="22" fill="#e2d5ad"/><circle cx="1005" cy="125" r="20" fill="#213a47"/>
+    <g id="wx-moonlight"><g fill="#d5deca" opacity=".6"><circle cx="742" cy="123" r="1"/><circle cx="875" cy="157" r="1.2"/><circle cx="1124" cy="109" r="1"/><circle cx="1274" cy="175" r="1"/><circle cx="1455" cy="121" r="1.3"/></g>
+    <circle cx="996" cy="133" r="22" fill="#e2d5ad"/><circle cx="1005" cy="125" r="20" fill="#213a47"/></g>
+    <g id="wx-daylight" opacity="0">
+      <rect x="620" y="74" width="1100" height="394" fill="url(#wx-day-sky)"/>
+      <g id="wx-sun" transform="translate(926 150)">
+        <circle r="62" fill="#fff8df" opacity=".15"/><circle r="40" fill="#fff8df" opacity=".32"/><circle r="25" fill="#fff5c8"/>
+      </g>
+      <path fill="#fffef3" opacity=".7" d="M700 176q0-10 18-10a24 24 0 0 1 46-4q29-1 29 14ZM1060 201q0-15 28-15a30 30 0 0 1 55-4q31 0 31 19Z"/>
+    </g>
     <g id="wx-game-far"><rect x="0" y="200" width="4000" height="300" fill="url(#wx-far-houses)"/></g>
     <g id="wx-game-mid"><rect x="0" y="285" width="4000" height="200" fill="url(#wx-near-houses)"/></g>
     <g id="wx-game-fast"><path d="M0 456H4000V480H0Z" fill="#172d31"/><path d="M0 460H4000" stroke="#819185" stroke-width="1" stroke-dasharray="28 18"/></g>
     <g id="wx-obstacles"></g><g id="wx-flight-particles"></g>
     <g id="wx-player" transform="translate(700 260)">
-      <g id="wx-thrust" fill="#d9bc77"><path d="M-41-3l-20 4 20 3zM-42 8l-12 3 12 2z"/><path d="M-62 1h-13" stroke="#d9bc77" stroke-width="2"/></g>
-      <path d="M-34-16Q-34-23-26-23H22Q33-23 36-9L39 10Q39 18 30 18H-30Q-38 18-38 10V-10Z" fill="#eee4c9" stroke="#183137" stroke-width="2"/>
-      <path d="M-33-17H20Q27-17 30-7H-33Z" fill="#708e8b"/>
-      <path d="M-23-15v8m16-8v8m16-8v8" stroke="#d9e1cb" stroke-width="2"/>
-      <path d="M-36 4H36" stroke="#b8634e" stroke-width="4"/>
-      <path d="M20-3V15M-27-3V15" stroke="#799087" stroke-width="1"/>
-      <circle cx="-23" cy="19" r="7" fill="#183137"/><circle cx="25" cy="19" r="7" fill="#183137"/>
-      <circle cx="-23" cy="19" r="3" fill="#a3b3a6"/><circle cx="25" cy="19" r="3" fill="#a3b3a6"/>
-      <path d="M35-2h4v5h-4" fill="#f8d987"/><rect x="-36" y="8" width="3" height="5" fill="#bc6b58"/>
+      <g id="wx-thrust" transform="translate(-5 -2)" fill="#d9bc77"><path d="M-41-3l-20 4 20 3zM-42 8l-12 3 12 2z"/><path d="M-62 1h-13" stroke="#d9bc77" stroke-width="2"/></g>
+      <svg x="-42" y="-11" width="84" height="22" viewBox="272 618 1388 362"><image href="assets/clearcue-car.png" width="1920" height="1080"/></svg>
     </g>
   </g>
 </g>
@@ -844,7 +849,7 @@ const interfaceCopy = [
  ['點擊開啟 · 全螢幕翻閱','Open · Read in full screen','開く · 全画面で閲覧'],
  ['點擊全螢幕翻閱','Open in full screen','全画面で開く'],
  ['飛行模式','Flight mode','飛行モード'],
- ['← 回到車廂','← Back to the bus','← 車内に戻る'],
+ ['← 回到車窗','← Windows','← 窓に戻る'],
  ['← 再搭一次','← Ride again','← もう一度乗る'],
  ['實拍版','Live footage','実写版'],
  ['插畫版','Illustration','イラスト版'],
@@ -870,14 +875,19 @@ function interfaceText(zh) {
 const interfaceNodes = new WeakMap();
 function changeLanguage(code){interfaceLanguage=code;for(const node of document.querySelectorAll('text,button,a,span')){if(node.children.length)continue;const label=interfaceNodes.get(node)??node.textContent.trim();if(interfaceCopy.some(row=>row[0]===label)){interfaceNodes.set(node,label);node.textContent=interfaceText(label)}}document.documentElement.lang=code==='zh'?'zh-Hant':code;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(translations[code][key])el.textContent=translations[code][key]});document.querySelector('#wx-lang-current').textContent=code==='zh'?'繁中 ▾':code==='en'?'EN ▾':'日本語 ▾';document.querySelector('#wx-lang-menu').classList.remove('wx-open');landing.querySelectorAll('.wx-lang-option').forEach(el=>el.classList.toggle('wx-selected',el.dataset.lang===code));document.querySelector('#wx-mobile-lang').textContent=document.querySelector('#wx-lang-current').textContent;document.dispatchEvent(new CustomEvent('wx-language-change',{detail:code}))}
 window.interfaceText=interfaceText;window.changeLanguage=changeLanguage;
+landing.querySelectorAll('#wx-language,.wx-lang-option').forEach(item=>{
+  item.setAttribute('tabindex','0');
+  item.setAttribute('role','button');
+  item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+});
 document.querySelector('#wx-language').addEventListener('click',()=>document.querySelector('#wx-lang-menu').classList.toggle('wx-open'));landing.querySelectorAll('.wx-lang-option').forEach(el=>el.addEventListener('click',()=>changeLanguage(el.dataset.lang)));document.querySelector('#wx-mobile-lang').addEventListener('click',()=>changeLanguage(document.documentElement.lang==='zh-Hant'?'en':document.documentElement.lang==='en'?'ja':'zh'));
 function tweenView(from,to,done){transitioning=true;const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:460;if(!duration){landingSvg.setAttribute('viewBox',to.join(' '));transitioning=false;done();return}const start=performance.now();function frame(now){const q=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-q,3),v=from.map((n,i)=>n+(to[i]-n)*ease);landingSvg.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));if(q<1)requestAnimationFrame(frame);else{transitioning=false;done()}}requestAnimationFrame(frame)}
-function enter(which){if(transitioning||landing.hidden)return;const target=which==='game'?gameSection:which==='video'?document.getElementById('wx-dadaocheng-section'):guideSection,to=which==='guide'?[100,50,480,440]:which==='video'?[600,50,460,440]:[550,0,500,450];tweenView([0,0,1600,720],to,()=>{target.hidden=false;landing.classList.add('wx-landing-seen');landing.hidden=true;if(which==='game')startGame();else if(which==='video'){const frame=document.getElementById('wx-dadaocheng-frame');frame.src='footage-demo.html?lang='+interfaceLanguage;frame.focus()}})}
+function enter(which){if(transitioning||landing.hidden)return;const target=which==='game'?gameSection:which==='video'?document.getElementById('wx-dadaocheng-section'):guideSection,to=which==='guide'?[100,50,480,440]:which==='video'?[600,50,460,440]:[550,0,500,450];tweenView([0,0,1600,720],to,()=>{target.hidden=false;landing.classList.add('wx-landing-seen');landing.hidden=true;if(which==='guide')document.getElementById('experience').focus({preventScroll:true});if(which==='game')startGame();else if(which==='video'){const frame=document.getElementById('wx-dadaocheng-frame');frame.src='footage-demo.html?lang='+interfaceLanguage;frame.focus()}})}
 function goBack(){if(transitioning)return;const isGuide=!guideSection.hidden,from=landingSvg.getAttribute('viewBox').split(/\s+/).map(Number);if(isGuide)guideSection.dispatchEvent(new Event('wx-guide-exit'));guideSection.hidden=true;gameSection.hidden=true;document.getElementById('wx-dadaocheng-frame').contentWindow?.postMessage({type:'clearcue-route-pause'},'*');document.getElementById('wx-dadaocheng-section').hidden=true;landing.hidden=false;landingSvg.setAttribute('viewBox',from.join(' '));stopGame();tweenView(from,[0,0,1600,720],()=>{})}
 window.wxReturnToLanding=goBack;document.querySelector('#wx-guide-back').addEventListener('click',e=>{e.preventDefault();goBack()});document.querySelectorAll('#wx-game-section .wx-back').forEach(el=>el.addEventListener('click',goBack));
 const hitAreas=[['#wx-interactive-windows [data-window="1"]',120,78,440,392],['#wx-interactive-windows [data-window="2"]',620,74,420,394],['#wx-interactive-windows [data-window="3"]',1100,68,400,396]];for(const [selector,x,y,w,h] of hitAreas){const group=document.querySelector(selector);group.querySelectorAll('.wx-hit').forEach(node=>node.remove());const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('class','wx-hit');rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width',w);rect.setAttribute('height',h);rect.setAttribute('fill','transparent');rect.setAttribute('pointer-events','all');group.appendChild(rect)}
 document.querySelectorAll('#wx-interactive-windows .wx-window[data-window]').forEach(el=>{el.addEventListener('pointerenter',()=>hovering=true);el.addEventListener('pointerleave',()=>hovering=false);el.addEventListener('click',()=>{if(el.dataset.window==='1')enter('guide');else if(el.dataset.window==='2')enter('video')});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})});document.querySelectorAll('#wx-mobile-tiles .wx-window[data-window]').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.window==='1')enter('guide');else if(el.dataset.window==='2')enter('video')}));
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!guideSection.hidden||!gameSection.hidden||!document.getElementById('wx-dadaocheng-section').hidden)){goBack();return}if(landing.hidden)return;if(e.key==='1')enter('guide');if(e.key==='2')enter('video');if(e.key==='3')document.querySelector('#wx-landing-svg [data-window="3"]').dispatchEvent(new MouseEvent('click'))});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!guideSection.hidden||!gameSection.hidden||!document.getElementById('wx-dadaocheng-section').hidden)){goBack();return}if(landing.hidden||document.querySelector('dialog[open]'))return;if(e.key==='1')enter('guide');if(e.key==='2')enter('video');if(e.key==='3')document.querySelector('#wx-landing-svg [data-window="3"]').dispatchEvent(new MouseEvent('click'))});
 document.querySelectorAll('[data-game-entry]').forEach(entry => {
   entry.addEventListener('click', () => enter('game'));
   if (entry instanceof SVGElement) entry.addEventListener('keydown', event => {
@@ -949,10 +959,10 @@ function buildingContains(item, x, y) {
  return inside;
 }
 function carHitsBuilding(item) {
- const width=carMask?72:60;
- const left=carMask?664:670,top=altitude-27;
+ const width=carMask?72:78, height=carMask?54:18;
+ const left=700-width/2,top=altitude-height/2;
  const x0=Math.max(0,Math.floor(item.x-left)),x1=Math.min(width,Math.ceil(item.x+item.w-left));
- const y0=Math.max(0,Math.floor(item.y-top)),y1=Math.min(54,Math.ceil(item.y+(item.h||468-item.y)-top));
+ const y0=Math.max(0,Math.floor(item.y-top)),y1=Math.min(height,Math.ceil(item.y+(item.h||468-item.y)-top));
  for(let y=y0;y<y1;y++){
   for(let x=x0;x<x1;x++){
    if((!carMask||carMask[y*72+x])&&buildingContains(item,left+x+.5,top+y+.5))return true;
@@ -993,7 +1003,7 @@ const board = gameSection.querySelector('[data-flight-board]');
 const feedback = gameSection.querySelector('[data-flight-feedback]');
 gameSection.querySelector('.wx-flight-panel').append(drawSection);
 const gameCopy = {
- zh:{title:'城市飛行挑戰',heading:'把城市風景變成你的分數',instructions:'按住空白鍵或遊戲畫面升空，放開下降。閃避亮綠建築，每棟 +10 分；收集螢光綠印章，每枚 +5 分。每局 45 秒，前三次碰撞有保護，第四次碰撞結算。',easy:'輕鬆飛行',challenge:'進階挑戰',start:'開始挑戰',again:'再挑戰一次',pause:'暫停',resume:'繼續飛行',paused:'已暫停',finish:'挑戰結束',complete:'成功抵達終點！',score:'分數',lives:'保護',time:'剩餘',name:'你的暱稱',submit:'登記成績',board:'本機排行榜',note:'成績只保存在這台裝置，每種難度保留前 5 名。',empty:'還沒有紀錄，來當第一位挑戰者！',hit:'碰撞！短暫保護中',stamp:'印章 +5',pass:'飛越 +10',hint:'按住升空 · 放開下降 · P 暫停',saved:'成績已儲存。',storage:'成績已登記在本次頁面；瀏覽器無法長期保存。',guest:'玩家'},
+ zh:{title:'城市飛行挑戰',heading:'把城市風景變成你的分數',instructions:'按住空白鍵或遊戲畫面升空，放開下降。閃避亮綠建築，每棟 +10 分；收集螢光綠印章，每枚 +5 分。每局 45 秒，前三次碰撞有保護，第四次碰撞結算。',easy:'輕鬆飛行',challenge:'進階挑戰',start:'開始挑戰',again:'再挑戰一次',pause:'暫停',resume:'繼續飛行',paused:'已暫停',finish:'挑戰結束',complete:'成功抵達終點！',score:'分數',lives:'保護',time:'剩餘',name:'你的暱稱',submit:'登記成績',board:'本機排行榜',note:'各模式保留前 5 名。請使用同一個瀏覽器及網址查看。',empty:'還沒有紀錄，來當第一位挑戰者！',hit:'碰撞！短暫保護中',stamp:'印章 +5',pass:'飛越 +10',hint:'按住升空 · 放開下降 · P 暫停',saved:'成績已儲存。',storage:'成績已登記在本次頁面；瀏覽器無法長期保存。',guest:'玩家'},
  en:{title:'City Flight Challenge',heading:'Turn the city into your score',instructions:'Hold Space or the game area to rise. Release to descend. Dodge bright-green buildings (+10 each) and collect green stamps (+5 each). You have 45 seconds and protection for 3 hits; the fourth hit ends the run.',easy:'Easy flight',challenge:'Challenge',start:'Start flight',again:'Play again',pause:'Pause',resume:'Resume',paused:'Paused',finish:'Flight over',complete:'Destination reached!',score:'Score',lives:'Shields',time:'Left',name:'Nickname',submit:'Save score',board:'Local leaderboard',note:'Top 5 scores per mode, stored on this device.',empty:'No scores yet. Be the first!',hit:'Hit! Brief protection',stamp:'Stamp +5',pass:'Cleared +10',hint:'Hold to rise · Release to descend · P to pause',saved:'Score saved. Next player!',storage:'Saved for this page only. Browser storage is unavailable.',guest:'Player'},
  ja:{title:'シティフライト',heading:'街の風景をスコアにしよう',instructions:'スペースキーか画面を押すと上昇、放すと下降。明るい緑の建物を避けると10点、緑のスタンプは5点。45秒間、3回まで衝突を保護し、4回目で終了です。',easy:'かんたん',challenge:'チャレンジ',start:'スタート',again:'もう一度',pause:'一時停止',resume:'続ける',paused:'一時停止中',finish:'チャレンジ終了',complete:'終点に到着！',score:'スコア',lives:'保護',time:'残り',name:'ニックネーム',submit:'記録する',board:'端末ランキング',note:'難易度ごとに上位5件をこの端末に保存します。',empty:'最初の挑戦者になろう！',hit:'衝突！しばらく保護中',stamp:'スタンプ +5',pass:'通過 +10',hint:'押すと上昇 · 放すと下降 · Pで一時停止',saved:'記録しました。次のプレイヤーへ！',storage:'今回はページ内に記録しました。',guest:'プレイヤー'}
 };
@@ -1005,41 +1015,72 @@ const flightPolish = {
  ja:{level:'レベル',speed:'速度',combo:'連続収集',stamps:'スタンプ',cleared:'通過',ramp:'10秒ごとにレベルアップ。速度が徐々に上がります。スタンプ連続収集で最大4倍。取り逃しや衝突で解除されます。'}
 };
 const polishWords = () => flightPolish[interfaceLanguage] || flightPolish.zh;
+const daylight=document.getElementById('wx-daylight'),moonlight=document.getElementById('wx-moonlight');
+const challengeHelp={
+ zh:'按住升空，放開下降。晝夜交替，速度持續提升。不限時，撞到屋頂或招牌就結算。',
+ en:'Hold to rise, release to descend. Speed increases through day and night. No time limit. One collision ends the run.',
+ ja:'長押しで上昇、離すと下降。昼夜が交代し、速度が上がります。時間制限なし。衝突したら終了。'
+};
+function updateSky(t){
+ const phase=t%40;
+ const light=Math.min(1,Math.max(0,(Math.min(phase,40-phase)-6)/7));
+ daylight.setAttribute('opacity',light);
+ moonlight.setAttribute('opacity',1-light);
+ document.getElementById('wx-sun').setAttribute('transform','translate(926 '+(146+Math.pow((phase-20)/14,2)*145)+')');
+}
 function flightDifficulty(time, difficultyMode) {
+ if(difficultyMode==='challenge'){
+   const multiplier=1+1.8*(1-Math.exp(-time/54));
+   return {level:1+Math.floor(time/10),speed:162*multiplier,multiplier,spawnInterval:1.05+.8/multiplier};
+ }
  const fraction = Math.max(0, Math.min(1, time / 45));
  const ramp = Math.pow(fraction, 1.25);
- const baseSpeed = difficultyMode === 'challenge' ? 162 : 121;
- const multiplier = 1 + ramp * (difficultyMode === 'challenge' ? 1.4 : 1.3);
+ const baseSpeed = 121;
+ const multiplier = 1 + ramp * 1.3;
  return {
    level: Math.min(5, 1 + Math.floor(time / 10)),
    speed: baseSpeed * multiplier,
    multiplier,
-   spawnInterval: (difficultyMode === 'challenge' ? 1.85 : 2.4) - ramp * (difficultyMode === 'challenge' ? .75 : 1)
+   spawnInterval: 2.4 - ramp
  };
 }
 function resetFlightProgress() {
+ updateSky(0);
  level=1;combo=0;maxCombo=0;stamps=0;cleared=0;sceneryDistance=0;lastLandmark=-1;
  gameSection.dataset.flightLevel='1';
  gameSection.querySelector('[data-flight-stage] span').style.width='0%';
 }
 function renderFlightHud() {
+ const challenge=mode==='challenge',maxLives=challenge?1:4;
+ const remaining=flightState==='ready'?maxLives:Math.min(lives,maxLives);
  const c=words(), hud=gameSection.querySelector('[data-flight-hud]');
  if(!hud.children.length)hud.innerHTML='<span class="wx-flight-stat"><small data-label="score"></small><b data-stat="score"></b></span><span class="wx-flight-stat"><small data-label="lives"></small><b data-stat="lives"></b></span><span class="wx-flight-stat"><small data-label="time"></small><b data-stat="time"></b></span>';
- for(const [key,value] of Object.entries({score:c.score,lives:c.lives,time:c.time})){
+ for(const [key,value] of Object.entries({score:c.score,lives:c.lives,time:challenge?polishWords().speed:c.time})){
   const label=hud.querySelector('[data-label="'+key+'"]');if(label.textContent!==value)label.textContent=value;
  }
- for(const [key,value] of Object.entries({score:String(points).padStart(4,'0'),lives:'●'.repeat(Math.max(0,lives))+'○'.repeat(4-Math.max(0,lives)),time:String(Math.max(0,Math.ceil(45-elapsed))).padStart(2,'0')})){
+ for(const [key,value] of Object.entries({score:String(points).padStart(4,'0'),lives:'●'.repeat(remaining)+'○'.repeat(maxLives-remaining),time:challenge?flightDifficulty(elapsed,mode).multiplier.toFixed(2)+'×':String(Math.max(0,Math.ceil(45-elapsed))).padStart(2,'0')})){
   const node=hud.querySelector('[data-stat="'+key+'"]');if(node.textContent!==value)node.textContent=value;
  }
- gameSection.querySelector('[data-flight-stage] span').style.width=(elapsed/45*100)+'%';
+ gameSection.querySelector('[data-flight-stage] span').style.width=(challenge?(elapsed%40)/40*100:elapsed/45*100)+'%';
 }
 let velocity = 0, altitude = 260, invulnerable = 0, spawnIn = 1.2, flightRaf = 0, lastFrame = 0, toastUntil = 0;
 let objects = [], records = [], scoreSubmitted = false, runMode = 'easy';
 const recordKey = 'clearcue-flight-scores-v1';
+const modeKey = 'clearcue-flight-mode-v1';
+const scorePanel = board.closest('details');
+function rememberMode() {
+ try { localStorage.setItem(modeKey,mode); } catch {}
+}
 try {
  const value = JSON.parse(localStorage.getItem(recordKey) || '[]');
  if (Array.isArray(value)) records = value.filter(r => r && typeof r.name === 'string' && ['easy','challenge'].includes(r.mode) && Number.isFinite(r.score) && r.score >= 0).slice(0,10);
 } catch {}
+try {
+ const lastMode=localStorage.getItem(modeKey);
+ if (lastMode==='easy'||lastMode==='challenge') mode=lastMode;
+ else if(records.length) mode=records[0].mode;
+} catch {}
+scorePanel.open=records.length>0;
 const nightCopy = {
  zh:{title:'城市夜航',heading:'城市夜航',instructions:'按住升空，放開下降。穿過屋頂與懸掛招牌，沿途收集車票。45 秒，4 次機會。',easy:'漫遊',challenge:'挑戰',start:'準備起飛 →',again:'再飛一次 →',complete:'順利抵達',finish:'飛行結束',lives:'機會',hit:'擦撞 · 護盾已啟動',stamp:'車票 +5',hint:'空白鍵／按住畫面 升空　·　放開 下降　·　P 暫停',soundOn:'音效 開',soundOff:'音效 關',countdown:'準備'},
  en:{title:'City Night Flight',heading:'City Night Flight',instructions:'Hold to rise. Release to descend. Dodge rooftops and hanging signs. Collect tickets. 45 seconds, four chances.',easy:'Cruise',challenge:'Challenge',start:'Take off →',again:'Fly again →',complete:'Arrived. Good night.',finish:'A short stop.',lives:'Chances',hit:'Bump · Shield active',stamp:'Ticket +5',hint:'Hold Space / screen to rise · Release to descend · P to pause',soundOn:'Sound on',soundOff:'Sound off',countdown:'Ready'},
@@ -1096,10 +1137,11 @@ function updateFlightParticles(dt,speed) {
 function renderFlightPreview() {
  const preview=gameSection.querySelector('[data-flight-preview-car]');
  const car=player.cloneNode(true);
+ car.querySelector('#wx-thrust')?.remove();
  car.removeAttribute('id');car.removeAttribute('class');car.setAttribute('transform','translate(0 0)');
  car.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
  preview.replaceChildren(car);
- const names={zh:['窗知小巴','你畫的飛行車'],en:['ClearCue bus','Your flying car'],ja:['窓知バス','あなたの車']};
+ const names={zh:['特斯拉','你畫的飛行車'],en:['Tesla','Your flying car'],ja:['テスラ','あなたの車']};
  gameSection.querySelector('[data-flight-car-name]').textContent=(names[interfaceLanguage]||names.zh)[carImage?1:0];
 }
 function renderBoard() {
@@ -1114,7 +1156,8 @@ function renderBoard() {
    number.textContent = String(entry.score);
    li.appendChild(number); board.appendChild(li);
  }
- if (!entries.length) { const li=document.createElement('li');li.textContent=words().empty;board.appendChild(li); }
+ if (!entries.length) { const li=document.createElement('li');const other=mode==='easy'?'challenge':'easy';
+   li.textContent=records.length ? ({zh:'此模式尚無紀錄，請切換至「'+words()[other]+'」查看已有成績。',en:'No entries here. See '+words()[other]+'.',ja:words()[other]+' に記録があります。'})[interfaceLanguage] : words().empty;board.appendChild(li); }
 }
 function renderFlight() {
  const c=words();
@@ -1127,13 +1170,13 @@ function renderFlight() {
  gameSection.querySelector('[data-flight-title]').textContent=c.title;
  renderFlightPreview();
  gameSection.querySelector('[data-flight-notice]').textContent='';
- gameSection.querySelector('[data-flight-heading]').textContent=flightState==='paused'?c.paused:flightState==='ended'?(elapsed>=45?c.complete:c.finish):c.heading;
- gameSection.querySelector('[data-flight-instructions]').textContent=c.instructions+' '+polishWords().ramp;
+ gameSection.querySelector('[data-flight-heading]').textContent=flightState==='paused'?c.paused:flightState==='ended'?(runMode==='easy'&&elapsed>=45?c.complete:c.finish):c.heading;
+ gameSection.querySelector('[data-flight-instructions]').textContent=mode==='challenge'?challengeHelp[interfaceLanguage]:c.instructions+' '+polishWords().ramp;
  renderFlightHud();
  gameSection.querySelector('[data-flight-hint]').textContent=c.hint;
  gameSection.querySelector('[data-flight-name-label]').textContent=c.name;
  gameSection.querySelector('[data-flight-submit]').textContent=c.submit;
- gameSection.querySelector('[data-flight-board-title]').textContent=c.board+' · '+c[mode];
+ gameSection.querySelector('[data-flight-board-title]').textContent=c.board+' · '+c[mode]+' ('+records.filter(r=>r.mode===mode).length+'/5)';
  gameSection.querySelector('[data-flight-board-note]').textContent=c.note;
  pauseButton.textContent=flightState==='paused'?c.resume:c.pause;
  pauseButton.disabled=!['countdown','running','paused'].includes(flightState);
@@ -1160,7 +1203,7 @@ function toast(text) { feedback.textContent=text;toastUntil=elapsed+1.3; }
 function startGame() {
  resizeFlight();stopGame();resetFlightProgress(); flightState='ready'; elapsed=0;points=0;lives=4;objects=[];obstacleRoot.replaceChildren();
  altitude=260;velocity=0;player.setAttribute('transform','translate(700 260)');player.classList.remove('wx-flight-invulnerable');
- feedback.textContent='';scoreSubmitted=false;renderFlight();
+ feedback.textContent='';scoreSubmitted=false;scorePanel.open=records.length>0;renderFlight();
  startButton.focus();
 }
 function stopGame() {
@@ -1171,7 +1214,7 @@ function beginFlight() {
  if(dirtyCar&&!applyCar()){drawSection.open=true;canvas.scrollIntoView({block:'center'});return}
  runCarImage=carImage;
  resetFlightProgress();
- cancelAnimationFrame(flightRaf);held=false;elapsed=0;lives=4;points=0;velocity=0;altitude=260;invulnerable=0;
+ cancelAnimationFrame(flightRaf);held=false;elapsed=0;lives=mode==='challenge'?1:4;points=0;velocity=0;altitude=260;invulnerable=0;
  spawnIn=1.1;spawnCount=0;hitStop=0;objects=[];obstacleRoot.replaceChildren();particles=[];particleRoot.replaceChildren();feedback.textContent='';scoreSubmitted=false;runMode=mode;
  flightState='countdown';countdownRemaining=1.8;countdown.textContent='3';flightTone(330,.08);lastFrame=performance.now();renderFlight();gameSvg.setAttribute('tabindex','0');gameSvg.focus();flightRaf=requestAnimationFrame(gameFrame);
 }
@@ -1184,7 +1227,7 @@ function resumeFlight() {
  flightState=pauseFrom;held=false;lastFrame=performance.now();renderFlight();gameSvg.focus();flightRaf=requestAnimationFrame(gameFrame);
 }
 function endFlight() {
- flightState='ended';held=false;flightRaf=0;countdown.hidden=true;player.classList.remove('wx-flight-invulnerable');gameSection.querySelector('.wx-flight-board').open=true;flightTone(elapsed>=45?660:196,.18);renderFlight();startButton.focus();
+ flightState='ended';held=false;flightRaf=0;countdown.hidden=true;player.classList.remove('wx-flight-invulnerable');gameSection.querySelector('.wx-flight-board').open=true;flightTone(runMode==='easy'&&elapsed>=45?660:196,.18);renderFlight();startButton.focus();
 }
 const taipeiLandmarks = [
  {id:'taipei101',width:58,names:{zh:'台北101',en:'Taipei 101',ja:'台北101'},points:[[.48,0],[.52,0],[.54,.1],[.65,.1],[.68,.2],[.75,.2],[.71,.33],[.79,.33],[.75,.46],[.83,.46],[.79,.59],[.87,.59],[.83,.73],[.9,.73],[.9,1],[.1,1],[.1,.73],[.17,.73],[.13,.59],[.21,.59],[.17,.46],[.25,.46],[.21,.33],[.29,.33],[.25,.2],[.32,.2],[.35,.1],[.46,.1]]},
@@ -1199,7 +1242,7 @@ function spawn() {
  lastLandmark=index;
  const landmark=taipeiLandmarks[index];
  const overhead=spawnCount++%4===3;
- const height=overhead?105+Math.random()*35:82+Math.random()*(mode==='challenge'?105:75);
+ const height=overhead?(mode==='challenge'?175+Math.random()*42:105+Math.random()*35):82+Math.random()*(mode==='challenge'?105:75);
  const top=overhead?74:468-height;
  const shape=overhead?[[0,0],[1,0],[1,.85],[.86,1],[.14,1],[0,.85]]:landmark.points;
  const outline=shape.map(([x,y])=>[x*landmark.width,y*height]);
@@ -1225,7 +1268,7 @@ function spawn() {
  obstacleRoot.appendChild(group);
  const edge=620+gameSvg.viewBox.baseVal.width+20;
  objects.push({el:group,type:'building',x:edge,y:top,h:height,w:landmark.width,outline,scored:false,hit:false});
- const stamp=document.createElementNS('http://www.w3.org/2000/svg','g'), stampY=overhead?270+Math.random()*35:Math.max(145,top-48);
+ const stamp=document.createElementNS('http://www.w3.org/2000/svg','g'), stampY=overhead?(mode==='challenge'?top+height+50:270+Math.random()*35):Math.max(145,top-48);
  stamp.innerHTML='<path d="M-11-8H11V-3Q6 0 11 3V8H-11V3Q-6 0-11-3Z" fill="#edd28f" stroke="#524d3a" stroke-width="1"/><path d="M3-5V5" stroke="#a17b48" stroke-width="1" stroke-dasharray="2 2"/>';
  obstacleRoot.appendChild(stamp);objects.push({el:stamp,type:'stamp',x:edge+landmark.width+75,y:stampY,w:22});
 }function gameFrame(now) {
@@ -1239,7 +1282,9 @@ function spawn() {
   flightRaf=requestAnimationFrame(gameFrame);return;
  }
  if(hitStop>0){hitStop-=dt;flightRaf=requestAnimationFrame(gameFrame);return}
- elapsed=Math.min(45,elapsed+dt);gameSection.dataset.held=String(held);
+ elapsed=runMode==='challenge'?elapsed+dt:Math.min(45,elapsed+dt);
+ if(runMode==='challenge')updateSky(elapsed);
+ gameSection.dataset.held=String(held);
  invulnerable=Math.max(0,invulnerable-dt);
  player.classList.toggle('wx-flight-invulnerable',invulnerable>0);
  velocity=Math.max(-230,Math.min(230,velocity+(held?-490:370)*dt));
@@ -1250,7 +1295,7 @@ function spawn() {
  const speed=difficulty.speed;
  if(difficulty.level!==level){
    level=difficulty.level;gameSection.dataset.flightLevel=String(level);
-   toast(({zh:'夜色漸深',en:'Into the night',ja:'夜が深まる'}[interfaceLanguage])+' · '+difficulty.multiplier.toFixed(1)+'×');
+   toast((runMode==='challenge'?polishWords().speed:{zh:'夜色漸深',en:'Into the night',ja:'夜が深まる'}[interfaceLanguage])+' · '+difficulty.multiplier.toFixed(1)+'×');
  }
  spawnIn-=dt;if(spawnIn<=0){spawn();spawnIn=difficulty.spawnInterval}
  for(const item of objects) {
@@ -1283,21 +1328,34 @@ function spawn() {
  }
  if(elapsed>toastUntil)feedback.textContent='';
  renderFlightHud();
- if(lives<=0||elapsed>=45){endFlight();return}
+ if(lives<=0||(runMode==='easy'&&elapsed>=45)){endFlight();return}
  flightRaf=requestAnimationFrame(gameFrame);
 }
 startButton.addEventListener('click',beginFlight);
 pauseButton.addEventListener('click',()=>flightState==='paused'?resumeFlight():pauseFlight());
 gameSection.querySelectorAll('[data-flight-mode]').forEach(button=>button.addEventListener('click',()=>{
- mode=button.dataset.flightMode;renderFlight();
+ mode=button.dataset.flightMode;rememberMode();scorePanel.open=true;renderFlight();
 }));
 form.addEventListener('submit',event=>{
  event.preventDefault();if(flightState!=='ended'||scoreSubmitted)return;
  const nickname=form.elements.nickname.value.trim().slice(0,12);
  if(!nickname){form.elements.nickname.focus();return}
- records.push({name:nickname,score:points,mode:runMode,car:runCarImage});
+ mode=runMode;
+ rememberMode();
+ const entry={name:nickname,score:points,mode:runMode,car:runCarImage};
+ records.push(entry);
  records=['easy','challenge'].flatMap(level=>records.filter(r=>r.mode===level).sort((a,b)=>b.score-a.score).slice(0,5));
- let text=words().saved;try{localStorage.setItem(recordKey,JSON.stringify(records))}catch{text=words().storage}
+ let text=words().saved;
+ if(!records.includes(entry)){
+   text=({zh:'本次未進入前 5 名，排行榜保留原有成績。',en:'Outside the top 5. Rankings unchanged.',ja:'上位5位に入らなかったため、順位は変わりません。'})[interfaceLanguage];
+ }else{
+   try{
+     const data=JSON.stringify(records);
+     localStorage.setItem(recordKey,data);
+     if(localStorage.getItem(recordKey)!==data) text=words().storage;
+   }catch{text=words().storage}
+ }
+ scorePanel.open=true;
  scoreSubmitted=true;form.reset();renderFlight();gameSection.querySelector('[data-flight-notice]').textContent=text;
 });
 window.addEventListener('keydown',event=>{
@@ -1315,6 +1373,7 @@ window.addEventListener('blur',()=>{held=false;pauseFlight()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseFlight()});
 document.addEventListener('wx-language-change',renderFlight);
 gameSvg.addEventListener('wheel',event=>{if(!gameSection.hidden)event.preventDefault()},{passive:false});
+if(location.hash==='#guide')requestAnimationFrame(()=>enter('guide'));
 if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
 })();
 </script>
@@ -1334,7 +1393,7 @@ if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
         {id:'dihua-arcade',themes:['photo','heritage'],start:8,end:13,baseX:1900,distance:68,highlight:true,oldPhoto:'placeholder',shortName:{zh:'迪化騎樓',en:'Arcade',ja:'迪化の騎樓'},caption:{zh:'老街光影',en:'Street light',ja:'街の光影'},copy:{zh:['迪化街騎樓','街屋立面 · 距離 {d} m','連綿的紅磚拱廊，框住老街的光影。'],en:['Dihua Street Arcade','Historic streetscape · {d} m away','Brick arcades frame the old street’s shifting light.'],ja:['迪化街の騎樓','歴史ある街並み · {d} m','赤レンガのアーケードが、街の光と影を切り取ります。']}},
         {id:'wharf-view',themes:['photo'],start:22,end:27,baseX:3300,distance:40,highlight:false,oldPhoto:'placeholder',shortName:{zh:'碼頭河景',en:'Wharf',ja:'碼頭の景色'},caption:{zh:'渡船河面',en:'Ferry view',ja:'渡し船と川'},copy:{zh:['大稻埕碼頭河景','河岸取景 · 距離 {d} m','開闊河面與渡船，是碼頭的經典畫面。'],en:['Dadaocheng Wharf View','Riverside view · {d} m away','Open water and ferries make a classic wharf scene.'],ja:['大稲埕碼頭の景色','川辺の撮影 · {d} m','広い川面と渡し船が、碼頭らしい風景です。']}}
       ];
-      const markerRoot=document.querySelector('#wx-marker-layer');
+      const markerRoot=document.querySelector('#wx-marker-layer'),mobileStops=document.querySelector('#mobile-stops');
       function createMarker(spot){const group=document.createElementNS('http://www.w3.org/2000/svg','g'),content=document.createElementNS('http://www.w3.org/2000/svg','g');group.id=`wx-marker-${spot.id}`;content.classList.add('wx-fade');content.innerHTML='<rect x="0" y="0" width="10" height="1" fill="var(--wx-hud)"/><rect x="0" y="0" width="1" height="10" fill="var(--wx-hud)"/><rect x="54" y="0" width="10" height="1" fill="var(--wx-hud)"/><rect x="63" y="0" width="1" height="10" fill="var(--wx-hud)"/><rect x="0" y="50" width="10" height="1" fill="var(--wx-hud)"/><rect x="0" y="41" width="1" height="10" fill="var(--wx-hud)"/><rect x="54" y="50" width="10" height="1" fill="var(--wx-hud)"/><rect x="63" y="41" width="1" height="10" fill="var(--wx-hud)"/><rect x="63" y="50" width="1" height="1" fill="var(--wx-hud)"/><rect x="64" y="51" width="1" height="1" fill="var(--wx-hud)"/><rect x="65" y="52" width="1" height="1" fill="var(--wx-hud)"/><rect x="66" y="53" width="1" height="1" fill="var(--wx-hud)"/><rect x="67" y="54" width="1" height="1" fill="var(--wx-hud)"/><rect x="68" y="55" width="1" height="1" fill="var(--wx-hud)"/><rect x="69" y="56" width="1" height="1" fill="var(--wx-hud)"/>';
         const name=document.createElementNS('http://www.w3.org/2000/svg','text'),meta=document.createElementNS('http://www.w3.org/2000/svg','text');name.classList.add('wx-hud-text');meta.classList.add('wx-hud-small');for(const node of [name,meta]){node.setAttribute('x','-172');node.setAttribute('text-anchor','end');content.appendChild(node)}group.appendChild(content);markerRoot.appendChild(group);Object.assign(spot,{group,content,name,meta})}
       spots.forEach(createMarker);
@@ -1458,7 +1517,7 @@ if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
         ja:{temple:'霞海城隍廟',templeMeta:d=>`1859年創建 · ${d} m`,templeDesc:'1859年創建、縁結びの神で有名。',market:'永楽市場',marketMeta:d=>`1908年設立 · ${d} m`,marketDesc:'1908年設立、2階以上は台湾最大の布地市場。',status:(s,d)=>`${s} km/h · 大稲埕埠頭 ${d} m`,open:'ドアが開きます · 右後方の車に注意',next:['次の停留所 · 大稲埕埠頭','徒歩6分 · 迪化街 徒歩3分','紅33に乗換 → 道路の向かい側'],transfer:'向かい側で紅33に乗換',hint:'スクロールして旅を進める →',language:'日本語　▾'}
       };
       let language='zh',theme='heritage',timeMode='day',activeSpots=[],focusMarker=null,focusTimer=0,focusDescriptionValue='',debugText=false,menuOpen=false,targetT=0,currentT=0,raf=0,boundaryCount=0,boundaryDirection=0,usedWheel=false,touchX=0,touchY=0,memoryMode=false;
-      const visitedSpotIds=new Set(),memoryScreen=document.querySelector('#wx-memory-screen'),memoryCards=document.querySelector('#wx-memory-cards'),guideBack=document.querySelector('#wx-guide-back');
+      const visitedSpotIds=new Set(),memoryScreen=document.querySelector('#journey'),memoryCards=document.querySelector('#journey-list'),guideBack=document.querySelector('#wx-guide-back');
       const rainLayer=document.querySelector('#wx-rain');for(let i=0;i<20;i++){const drop=document.createElementNS('http://www.w3.org/2000/svg','g');drop.classList.add('wx-rain-drop');const x=425+i*12.3,y=336+(i*17)%54,line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',x);line.setAttribute('y1',y);line.setAttribute('x2',x+12);line.setAttribute('y2',y+20);const fall=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');fall.setAttribute('attributeName','transform');fall.setAttribute('type','translate');fall.setAttribute('values','0 -54;0 54;0 -54');fall.setAttribute('dur','1.2s');fall.setAttribute('begin',`${-(i%8)*.15}s`);fall.setAttribute('repeatCount','indefinite');drop.append(line,fall);rainLayer.appendChild(drop)}
       const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
       const walked=t=>t<=20?8*t:160+8*Math.min(6,t-20)-(2/3)*Math.min(6,t-20)**2;
@@ -1483,7 +1542,7 @@ if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
       function qaItems(){if(section.classList.contains('wx-live-video'))return activeVideoCue?.qa ?? [];return qaData[qaSegment()][theme]}
       function qaClose(){qaOpen=false;clearTimeout(qaTimer);clearTimeout(qaTypeTimer);qaQuestions.classList.remove('wx-qa-open');qaAnswer.classList.remove('wx-qa-open');qaEntry.setAttribute('aria-expanded','false');qaCopy.replaceChildren();qaEntry.classList.add('wx-qa-ready');if(focusMarker){setFocusDescription(focusMarker.description);setFade(focusPanel,true)}focusPanel.setAttribute('aria-hidden',focusMarker?'false':'true');drawDebugTextFrames()}
       function qaShowAnswer(item){qaQuestions.classList.remove('wx-qa-open');qaAnswer.classList.add('wx-qa-open');setFade(focusPanel,false);focusPanel.setAttribute('aria-hidden','true');qaSource.textContent=language==='zh'?'資料來源：預錄內容':language==='en'?'Source: prerecorded content':'出典：収録済みコンテンツ';qaCopy.replaceChildren();let i=0,typed='';const chars=Array.from(item.a[language]);const type=()=>{if(i>=chars.length)return;typed+=chars[i++];qaCopy.replaceChildren();let line='',width=0,row=0;for(const ch of typed){const cw=ch.codePointAt(0)>255?11:5.5;if(width+cw>236&&line){const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.setAttribute('x','430');span.setAttribute('dy',row===0?'0':'13');span.textContent=line;qaCopy.appendChild(span);row++;line='';width=0}line+=ch;width+=cw}const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.setAttribute('x','430');span.setAttribute('dy',row===0?'0':'13');span.textContent=line;qaCopy.appendChild(span);qaTypeTimer=setTimeout(type,30)};type();qaTimer=setTimeout(qaClose,8000);drawDebugTextFrames()}
-      function qaRender(){qaQuestions.replaceChildren();qaItems().forEach((item,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.dataset.qaIndex=String(i);g.style.pointerEvents='auto';const x=420+i*154;g.innerHTML=`<rect x="${x}" y="294" width="146" height="38" rx="4"/><text x="${x+8}" y="308"></text>`;let text=g.querySelector('text'),line='',width=0,row=0;for(const ch of Array.from(item.q[language])){const cw=ch.codePointAt(0)>255?11:5.5;if(width+cw>130&&line){const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.setAttribute('x',String(x+8));span.setAttribute('dy',row===0?'0':'13');span.textContent=line;text.appendChild(span);row++;line='';width=0}line+=ch;width+=cw}const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.setAttribute('x',String(x+8));span.setAttribute('dy',row===0?'0':'13');span.textContent=line;text.appendChild(span);g.addEventListener('click',()=>qaShowAnswer(item));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();qaShowAnswer(item)}});qaQuestions.appendChild(g)})}
+      function qaRender(){qaQuestions.replaceChildren();qaItems().forEach((item,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.dataset.qaIndex=String(i);g.style.pointerEvents='auto';const x=420+i*154;g.innerHTML=`<rect x="${x}" y="294" width="146" height="38" rx="4"/><text x="${x+73}" y="308"></text>`;let text=g.querySelector('text'),line='',width=0,row=0;for(const ch of Array.from(item.q[language])){const cw=ch.codePointAt(0)>255?11:5.5;if(width+cw>130&&line){const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.setAttribute('x',String(x+73));span.setAttribute('dy',row===0?'0':'13');span.textContent=line;text.appendChild(span);row++;line='';width=0}line+=ch;width+=cw}const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.setAttribute('x',String(x+73));span.setAttribute('dy',row===0?'0':'13');span.textContent=line;text.appendChild(span);g.addEventListener('click',()=>qaShowAnswer(item));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();qaShowAnswer(item)}});text.setAttribute('text-anchor','middle');text.setAttribute('dominant-baseline','central');text.setAttribute('y',String(313-row*6.5));qaQuestions.appendChild(g)})}
       qaEntry.addEventListener('click',()=>{if(qaOpen){qaClose();return}qaOpen=true;clearTimeout(qaTimer);qaAnswer.classList.remove('wx-qa-open');qaRender();qaQuestions.classList.add('wx-qa-open');qaEntry.setAttribute('aria-expanded','true')});
       qaEntry.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();qaEntry.dispatchEvent(new Event('click'))}});
       function setFocusDescription(value){
@@ -1502,21 +1561,111 @@ if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
         const root=document.querySelector('#wx-debug-frames');root.replaceChildren();if(!debugText)return;
         for(const node of svg.querySelectorAll('text')){try{const box=node.getBBox();if(!box.width||!box.height)continue;const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('x',String(box.x-2));rect.setAttribute('y',String(box.y-2));rect.setAttribute('width',String(box.width+4));rect.setAttribute('height',String(box.height+4));root.appendChild(rect)}catch{}}
       }
-      function renderMemoryCards(){
-        memoryCards.replaceChildren();const memories=markers.filter(m=>visitedSpotIds.has(m.id)&&m.themes.includes(theme)).slice(0,6),startX=430,startY=150,cardW=230,cardH=124,gapX=10,gapY=10,labels={zh:['這趟的旅行記憶','儲存到手機','分享','附近餐廳 · 預訂'],en:['Travel memories','Save to phone','Share','Nearby dining · Book'],ja:['旅の思い出','スマホに保存','共有','近くのレストラン · 予約']};
-        document.querySelector('#wx-memory-heading').textContent=labels[language][0];document.querySelectorAll('#wx-memory-actions .wx-memory-action text').forEach((node,index)=>node.textContent=labels[language][index+1]);
-        memories.forEach((spot,index)=>{const col=index%3,row=Math.floor(index/3),x=startX+col*(cardW+gapX),y=startY+row*(cardH+gapY),card=document.createElementNS('http://www.w3.org/2000/svg','g'),bg=document.createElementNS('http://www.w3.org/2000/svg','rect');bg.setAttribute('class','wx-memory-card');bg.setAttribute('x',x);bg.setAttribute('y',y);bg.setAttribute('width',cardW);bg.setAttribute('height',cardH);card.appendChild(bg);
-          const icon=spot.content.cloneNode(true);icon.classList.remove('wx-fade');icon.removeAttribute('style');icon.setAttribute('transform',`translate(${x+94} ${y+8}) scale(.58)`);icon.querySelectorAll('text').forEach(node=>node.remove());card.appendChild(icon);
-          const name=spot.memoryName||spot.copy[language][0],desc=spot.description||spot.copy[language][2],title=document.createElementNS('http://www.w3.org/2000/svg','text');title.setAttribute('class','wx-memory-title');title.setAttribute('x',x+12);title.setAttribute('y',y+61);title.textContent=name;card.appendChild(title);
-          const copy=document.createElementNS('http://www.w3.org/2000/svg','text');copy.setAttribute('class','wx-memory-copy');copy.setAttribute('x',x+12);copy.setAttribute('y',y+76);let line='',width=0,rowIndex=0;for(const ch of Array.from(desc)){const cw=ch.codePointAt(0)>255?10:5.2;if(width+cw>205&&line){if(rowIndex>=2)break;const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.setAttribute('x',x+12);span.setAttribute('dy',rowIndex===0?'0':'13');span.textContent=line;copy.appendChild(span);rowIndex++;line='';width=0}line+=ch;width+=cw}if(line&&rowIndex<3){const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.setAttribute('x',x+12);span.setAttribute('dy',rowIndex===0?'0':'13');span.textContent=line;copy.appendChild(span)}card.appendChild(copy);
-          const time=document.createElementNS('http://www.w3.org/2000/svg','text'),minute=32+Math.round(spot.start*1.2);time.setAttribute('class','wx-memory-time');time.setAttribute('x',x+12);time.setAttribute('y',y+116);time.textContent=`14:${String(minute%60).padStart(2,'0')} ${language==='en'?'passed':language==='ja'?'通過':'經過'}`;card.appendChild(time);memoryCards.appendChild(card)
-        })
+      const journeyLabels={
+        zh:['這趟的旅行記憶','下載行程','複製行程','再搭一次','回到車窗','已複製行程','無法複製，請改用下載行程','往回','前進','旅程回顧'],
+        en:['Travel memories','Download','Copy itinerary','Ride again','Back to cabin','Copied','Copy unavailable. Try downloading.','Back','Forward','Review'],
+        ja:['旅の思い出','ダウンロード','旅程をコピー','もう一度','車内に戻る','コピーしました','ダウンロードしてください','戻る','進む','振り返る']
+      };
+      const prev=document.querySelector('#route-prev'),nextStep=document.querySelector('#route-next');
+      const mobileTheme=document.querySelector('#guide-theme'),mobileTime=document.querySelector('#guide-time'),mobileLang=document.querySelector('#guide-lang');
+      mobileTheme.onchange=()=>switchTheme(mobileTheme.value);
+      mobileTime.onchange=()=>switchTimeMode(mobileTime.value);
+      mobileLang.onchange=()=>chooseLanguage(mobileLang.value);
+      const seek=document.querySelector('#glass-seek');
+      seek.oninput=()=>setTarget(Math.min(29.95,Number(seek.value)));
+      seek.onchange=()=>setTarget(Number(seek.value)>=29.95?30:Number(seek.value));
+      const weather=[...document.querySelectorAll('[data-weather]')];
+      weather.forEach(btn=>btn.onclick=()=>switchTimeMode(btn.dataset.weather));
+      function updateControls(){
+        if(!seek.matches(':active'))seek.value=currentT;
+        weather.forEach((btn,i)=>{
+          const active=String(btn.dataset.weather===timeMode);
+          if(btn.getAttribute('aria-pressed')!==active)btn.setAttribute('aria-pressed',active);
+        });
+        if(mobileTheme.lang!==language){
+          mobileTheme.lang=language;
+          mobileTheme.replaceChildren(...['heritage','food','photo'].map(id=>new Option(themeNames[language][id],id)));
+          const times={zh:['白天','傍晚','雨天'],en:['Day','Dusk','Rain'],ja:['昼','夕方','雨']};
+          weather.forEach((btn,i)=>{btn.title=times[language][i];btn.setAttribute('aria-label',btn.title)});
+          mobileTime.replaceChildren(...['day','evening','rain'].map((id,i)=>new Option(times[language][i],id)));
+        }
+        mobileTheme.value=theme;mobileTime.value=timeMode;mobileLang.value=language;
+        const labels=journeyLabels[language];
+        if(prev.textContent===labels[7] && prev.disabled===(targetT<=0) && nextStep.textContent===labels[targetT>=27?9:8])return;
+        prev.textContent=labels[7];prev.disabled=targetT<=0;
+        nextStep.textContent=labels[targetT>=27?9:8];
       }
-      function showMemoryScreen(){if(memoryMode)return;memoryMode=true;targetT=END_AFTER_LAST_STOP;if(qaOpen)qaClose();clearTimeout(focusTimer);setFade(focusPanel,false);qaEntry.classList.remove('wx-qa-ready');markers.forEach(m=>setFade(m.content,false));section.classList.add('wx-memory-mode');renderMemoryCards();memoryScreen.classList.add('wx-memory-visible');memoryScreen.setAttribute('aria-hidden','false');guideBack.textContent=interfaceText('← 再搭一次');guideBack.setAttribute('aria-label','再搭一次');drawDebugTextFrames()}
-      function restartRoute(){memoryMode=false;memoryScreen.classList.remove('wx-memory-visible');memoryScreen.setAttribute('aria-hidden','true');section.classList.remove('wx-memory-mode');guideBack.textContent=interfaceText('← 回到車廂');guideBack.setAttribute('aria-label','回到車廂');visitedSpotIds.clear();qaClose();targetT=0;currentT=0;
+      prev.onclick=()=>setTarget(targetT-3);
+      nextStep.onclick=()=>setTarget(targetT+3);
+      function renderMemoryCards(){
+        const labels=journeyLabels[language];
+        ['title','save','copy','again','home'].forEach((id,i)=>document.getElementById('journey-'+id).textContent=labels[i]);
+        memoryCards.replaceChildren();
+        const ordered=markers.filter(m=>visitedSpotIds.has(m.id)).sort((a,b)=>a.start-b.start);
+        const stops=ordered.filter((m,i)=>ordered.findIndex(other=>other.memoryName===m.memoryName)===i);
+        stops.forEach((spot,i)=>{
+          const card=document.createElement('article');
+          for(const [tag,value] of [['span',String(i+1).padStart(2,'0')],['h3',spot.memoryName||spot.copy[language][0]],['p',spot.description||spot.copy[language][2]]]){
+            const el=document.createElement(tag);el.textContent=value;card.append(el);
+          }
+          memoryCards.append(card);
+        });
+        const summary=['ClearCue · '+labels[0],...Array.from(memoryCards.children,c=>Array.from(c.children,n=>n.textContent).join(' '))].join('\n\n');
+        const status=memoryScreen.querySelector('[role=status]');status.textContent='';
+        document.getElementById('journey-save').onclick=()=>{
+          const link=document.createElement('a');
+          link.href=URL.createObjectURL(new Blob(['\uFEFF',summary],{type:'text/plain;charset=utf-8'}));
+          link.download='ClearCue.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+        };
+        document.getElementById('journey-copy').onclick=async()=>{
+          try{await navigator.clipboard.writeText(summary);status.textContent=labels[5]}
+          catch{status.textContent=labels[6]}
+        };
+      }
+      // Keep the interactive layer aligned with the glass at every screen size.
+      function fitJourney(){
+        if(guideSection.hidden)return;
+        const portrait=svg.clientHeight>svg.clientWidth;
+        svg.setAttribute('preserveAspectRatio',portrait&&memoryMode?'none':'xMidYMid meet');
+        const matrix=svg.getScreenCTM();
+        if(!matrix)return;
+        const origin=section.getBoundingClientRect();
+        const corner=new DOMPoint(420,60).matrixTransform(matrix);
+        const end=new DOMPoint(1157,448).matrixTransform(matrix);
+        Object.assign((memoryMode?memoryScreen:document.querySelector('#wx-trip-panel')).style,{
+          left:(corner.x-origin.left+section.scrollLeft)+'px',
+          top:(corner.y-origin.top+section.scrollTop)+'px',
+          width:(end.x-corner.x)+'px', height:(end.y-corner.y)+'px'
+        });
+      }
+      new ResizeObserver(fitJourney).observe(svg);
+      new MutationObserver(fitJourney).observe(guideSection,{attributes:true,attributeFilter:['hidden']});
+      window.addEventListener('resize',fitJourney);
+      function showMemoryScreen(){
+        if(memoryMode)return;
+        memoryMode=true;
+        if(qaOpen)qaClose();
+        clearTimeout(focusTimer);
+        window.speechSynthesis?.cancel();
+        section.classList.add('wx-memory-mode');
+        section.scrollTop=0;
+        svg.inert=true;
+        renderMemoryCards();
+        fitJourney();
+        memoryScreen.hidden=false;
+        memoryCards.scrollTop=0;
+        memoryScreen.focus({preventScroll:true});
+      }
+      function restartRoute(){
+        memoryMode=false;memoryScreen.hidden=true;svg.inert=false;svg.setAttribute("preserveAspectRatio","xMidYMid meet");section.classList.remove('wx-memory-mode');fitJourney();
+        visitedSpotIds.clear();qaClose();targetT=0;currentT=0;
         boundaryCount=0;boundaryDirection=0;usedWheel=false;
-        document.querySelector('#wx-wheel-hint').classList.remove('wx-fade');if(raf)cancelAnimationFrame(raf);raf=0;updateScene();drawDebugTextFrames()}
-      document.querySelectorAll('#wx-memory-actions .wx-memory-action').forEach(button=>{const flash=()=>{button.classList.remove('wx-memory-flash');void button.getBBox();button.classList.add('wx-memory-flash');setTimeout(()=>button.classList.remove('wx-memory-flash'),260)};button.addEventListener('click',flash);button.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();flash()}})});
+        document.querySelector('#wx-wheel-hint').classList.remove('wx-fade');
+        if(raf)cancelAnimationFrame(raf);raf=0;updateScene();drawDebugTextFrames();
+      }
+      document.getElementById('journey-again').onclick=()=>{restartRoute();section.scrollTop=0;section.focus()};
+      document.getElementById('journey-home').onclick=()=>window.wxReturnToLanding();
+
       function luminance(rgb){const values=(rgb.match(/[\d.]+/g)||[]).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*values[0]+.7152*values[1]+.0722*values[2]}
       function contrast(a,b){return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
       function adaptHudText(){
@@ -1539,15 +1688,15 @@ if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
         document.querySelector('#wx-next-worth').textContent=timeMode==='evening'&&theme==='photo'?({zh:'值得一看：碼頭夕陽',en:'Worth a look: sunset at the wharf',ja:'見どころ：碼頭の夕日'}[language]):routeCopy[language][theme];
       }
       function updateText(){
-        const tr=translations[language],distance=Math.max(0,Math.round(136-walked(currentT))),kph=(speed(currentT)*3.6).toFixed(1).replace(/\.0$/,'');
-        status.textContent=tr.status(kph,distance);openAlert.textContent=tr.open;
+        const tr=translations[language],distance=Math.max(0,Math.round(184-walked(currentT))),kph=(speed(currentT)*3.6).toFixed(1).replace(/\.0$/,'');
+        status.dataset.remaining=distance;status.textContent=tr.status(kph,distance);openAlert.textContent=tr.open;
         renderNextStopCard();
         document.querySelector('#wx-weather-advice').textContent=({zh:'雨天建議：先逛永樂市場（室內）',en:'Rainy day tip: visit Yongle Market indoors first',ja:'雨の日は先に永楽市場（屋内）へ'}[language]);
         document.querySelector('#wx-transfer-text').textContent=tr.transfer;document.querySelector('#wx-wheel-hint').textContent=tr.hint;document.querySelector('#wx-language-current').textContent=tr.language;
         for(const m of markers){let [name,meta,desc]=m.copy[language];if(m.id==='yongle'){const variants={zh:{heritage:['永樂市場','老市場 · 距離 {d} m','百年布市與街屋立面，見證大稻埕商業歷史。'],food:['永樂市場小吃','市場小吃 · 距離 {d} m','市場周邊的傳統麵食與點心，是在地人的日常滋味。'],photo:['永樂市場天井','採光天井 · 距離 {d} m','抬頭捕捉老市場天井的幾何線條與自然光。']},en:{heritage:['Yongle Market','Historic market · {d} m away','A century of fabric trade and Dadaocheng commerce.'],food:['Yongle Market Bites','Market snacks · {d} m away','Traditional noodles and snacks loved by local shoppers.'],photo:['Yongle Market Atrium','Daylit atrium · {d} m away','Look up to frame the market’s geometry and natural light.']},ja:{heritage:['永楽市場','歴史ある市場 · {d} m','布問屋の歴史が残る、大稲埕の商業の中心地。'],food:['永楽市場の食べ歩き','市場グルメ · {d} m','買い物客に親しまれる麺料理や地元のおやつ。'],photo:['永楽市場の吹き抜け','採光の吹き抜け · {d} m','見上げて、市場の幾何学模様と自然光を撮影。']}};[name,meta,desc]=variants[language][theme]}m.name.textContent=name;m.memoryName=name;m.description=desc;m.metaTemplate=meta}
         document.querySelectorAll('.wx-theme-option').forEach(option=>{const selected=option.dataset.theme===theme;option.classList.toggle('wx-selected',selected);option.setAttribute('aria-pressed',String(selected));option.querySelector('[data-theme-label]').textContent=themeNames[language][option.dataset.theme]});if(memoryMode)renderMemoryCards();
       }
-      function updateScene(){
+      function updateScene(){updateControls();
         if(section.classList.contains('wx-live-video'))return;
         const t=currentT,meters=walked(t);
         updateText();
@@ -1558,13 +1707,15 @@ if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
         }
         const visibleMarkers=markers.filter(m=>activeSpots.includes(m)&&t>=m.start&&t<=m.end&&m.screenX>=420&&m.screenX<=1158);
         visibleMarkers.forEach(m=>visitedSpotIds.add(m.id));
+        const names=[...new Set(visibleMarkers.map(m=>m.memoryName))].join(' · ');
+        if(mobileStops.textContent!==names)mobileStops.textContent=names;
         const sortedVisible=[...visibleMarkers].sort((a,b)=>a.screenX-b.screenX),crowdedMarkers=new Set();
         const screenScale=Math.abs(svg.getScreenCTM()?.a||1);
         for(let i=1;i<sortedVisible.length;i++)if((sortedVisible[i].screenX-sortedVisible[i-1].screenX)*screenScale<220){crowdedMarkers.add(sortedVisible[i-1]);crowdedMarkers.add(sortedVisible[i])}
         for(const m of markers){
           const on=visibleMarkers.includes(m);setFade(m.content,on);
           const x=m.baseX-meters*25*.6;m.group.setAttribute('transform',`translate(${x} ${landmarks.some(landmark => landmark.spot === m) ? 219 : 178})`);
-          const labelLeft=x>850,labelAbove=!crowdedMarkers.has(m)||markers.indexOf(m)%2===0;
+          const labelLeft=x>(language==="en"?740:815),labelAbove=!crowdedMarkers.has(m)||sortedVisible.indexOf(m)%2===0;
           for(const [node,aboveY,belowY] of [[m.name,-38,78],[m.meta,-16,100]]){node.setAttribute('x',labelLeft?'-172':'76');node.setAttribute('text-anchor',labelLeft?'end':'start');node.setAttribute('y',String(labelAbove?aboveY:belowY))}
           const progress=(t-m.start)/(m.end-m.start),d=Math.max(0,m.distance-progress*m.distance);
           m.meta.textContent=m.metaTemplate.replace('{d}',String(Math.round(d)));
@@ -1580,32 +1731,32 @@ if(location.hash==='#flight')requestAnimationFrame(()=>enter('game'));
         adaptHudText();drawDebugTextFrames();
       }
       function frame(){raf=0;const before=currentT;currentT+=(targetT-currentT)*.12;if(Math.abs(targetT-currentT)<.005)currentT=targetT;updateScene();if(currentT!==targetT||before!==currentT)raf=requestAnimationFrame(frame)}
-      function setTarget(t){if(section.classList.contains('wx-live-video'))return;targetT=clamp(t,0,30);if(!raf)raf=requestAnimationFrame(frame)}
-      function onWheel(event){if(memoryMode){event.preventDefault();return}const dir=Math.sign(event.deltaY),edge=(targetT<=0&&dir<0)||(targetT>=30&&dir>0);if(edge){boundaryCount=boundaryDirection===dir?boundaryCount+1:1;boundaryDirection=dir;if(boundaryCount>=2)return}else{boundaryCount=0;boundaryDirection=0}event.preventDefault();setTarget(targetT+event.deltaY/100*.4);if(!usedWheel){usedWheel=true;document.querySelector('#wx-wheel-hint').classList.add('wx-fade')}}
+      function setTarget(t){if(memoryMode||section.classList.contains('wx-live-video'))return;targetT=clamp(t,0,30);if(targetT>0)document.querySelector("#wx-wheel-hint").classList.add("wx-fade");if(!raf)raf=requestAnimationFrame(frame)}
+      function onWheel(event){if(memoryMode||event.ctrlKey||event.target.closest("#wx-trip-panel")||innerWidth<900)return;const dir=Math.sign(event.deltaY),edge=(targetT<=0&&dir<0)||(targetT>=30&&dir>0);if(edge){boundaryCount=boundaryDirection===dir?boundaryCount+1:1;boundaryDirection=dir;if(boundaryCount>=2)return}else{boundaryCount=0;boundaryDirection=0}event.preventDefault();setTarget(targetT+event.deltaY/100*.4);if(!usedWheel){usedWheel=true;document.querySelector('#wx-wheel-hint').classList.add('wx-fade')}}
       section.addEventListener('wheel',onWheel,{passive:false});
       section.addEventListener('touchstart',event=>{const p=event.touches[0];touchX=p.clientX;touchY=p.clientY},{passive:true});
-      section.addEventListener('touchmove',event=>{const p=event.touches[0],dx=p.clientX-touchX,dy=p.clientY-touchY;if(Math.abs(dx)>Math.abs(dy)){event.preventDefault();setTarget(targetT-dx/100*.4);touchX=p.clientX;touchY=p.clientY;if(!usedWheel){usedWheel=true;document.querySelector('#wx-wheel-hint').classList.add('wx-fade')} }},{passive:false});
+      section.addEventListener('touchmove',event=>{if(memoryMode||event.target.closest('#wx-trip-panel'))return;const p=event.touches[0],dx=p.clientX-touchX,dy=p.clientY-touchY;if(Math.abs(dx)>Math.abs(dy)){event.preventDefault();setTarget(targetT-dx/100*.4);touchX=p.clientX;touchY=p.clientY;if(!usedWheel){usedWheel=true;document.querySelector('#wx-wheel-hint').classList.add('wx-fade')} }},{passive:false});
       section.addEventListener('keydown',event=>{if(event.target!==section||memoryMode)return;if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();setTarget(targetT+(event.key==='ArrowRight'?.4:-.4))}else if(event.code==='Space'){event.preventDefault();setTarget(targetT<9?18:targetT<22?26:0)}});
       function chooseLanguage(code){changeLanguage(code)}
-      document.addEventListener('wx-language-change', event=>{language=event.detail;const code=language;section.querySelectorAll('.wx-lang-option').forEach(option=>option.classList.toggle('wx-selected',option.dataset.wxLang===code));section.querySelector('#wx-language-menu').classList.remove('wx-show');section.querySelector('#wx-language-menu').setAttribute('aria-hidden','true');menuOpen=false;updateText();updateScene();if(qaOpen)qaRender();for(const cue of VIDEO_CUES){cue.name.textContent=code==='zh'?cue.nameText:interfaceText((cue.id==='glasses'?'00:00 · ':'00:08 · ')+cue.nameText).split(' · ').at(-1);cue.meta.textContent=code==='zh'?cue.theme:cue.id==='glasses'?(code==='en'?'Shop':'店舗'):(code==='en'?'Street':'通り')}if(memoryMode)renderMemoryCards();videoToggle.textContent=interfaceText(section.classList.contains('wx-live-video')?'插畫版':'實拍版');guideBack.textContent=interfaceText(memoryMode?'← 再搭一次':'← 回到車廂')});
+      document.addEventListener('wx-language-change', event=>{language=event.detail;const code=language;section.querySelectorAll('.wx-lang-option').forEach(option=>option.classList.toggle('wx-selected',option.dataset.wxLang===code));section.querySelector('#wx-language-menu').classList.remove('wx-show');section.querySelector('#wx-language-menu').setAttribute('aria-hidden','true');menuOpen=false;updateText();updateScene();if(qaOpen)qaRender();for(const cue of VIDEO_CUES){cue.name.textContent=code==='zh'?cue.nameText:interfaceText((cue.id==='glasses'?'00:00 · ':'00:08 · ')+cue.nameText).split(' · ').at(-1);cue.meta.textContent=code==='zh'?cue.theme:cue.id==='glasses'?(code==='en'?'Shop':'店舗'):(code==='en'?'Street':'通り')}if(memoryMode)renderMemoryCards();videoToggle.textContent=interfaceText(section.classList.contains('wx-live-video')?'插畫版':'實拍版');guideBack.textContent=interfaceText('← 回到車窗')});
       function switchTheme(next){theme=next;filterSpots();section.querySelectorAll('.wx-theme-option').forEach(option=>{const selected=option.dataset.theme===theme;option.classList.toggle('wx-selected',selected);option.setAttribute('aria-pressed',String(selected))});updateScene();if(qaOpen)qaRender()}
-      function switchTimeMode(next){timeMode=next;section.classList.remove('wx-time-evening','wx-time-rain');if(next!=='day')section.classList.add(next==='evening'?'wx-time-evening':'wx-time-rain');section.querySelectorAll('.wx-time-option').forEach(option=>{const selected=option.dataset.time===next;option.classList.toggle('wx-selected',selected);option.setAttribute('aria-pressed',String(selected))});if(next==='evening'){theme='photo';filterSpots();section.querySelectorAll('.wx-theme-option').forEach(option=>{const selected=option.dataset.theme===theme;option.classList.toggle('wx-selected',selected);option.setAttribute('aria-pressed',String(selected))})}updateScene();if(qaOpen)qaRender();for(const cue of VIDEO_CUES){cue.name.textContent=code==='zh'?cue.nameText:interfaceText((cue.id==='glasses'?'00:00 · ':'00:08 · ')+cue.nameText).split(' · ').at(-1);cue.meta.textContent=code==='zh'?cue.theme:cue.id==='glasses'?(code==='en'?'Shop':'店舗'):(code==='en'?'Street':'通り')}if(memoryMode)renderMemoryCards()}
+      function switchTimeMode(next){timeMode=next;section.classList.remove('wx-time-evening','wx-time-rain');if(next!=='day')section.classList.add(next==='evening'?'wx-time-evening':'wx-time-rain');section.querySelectorAll('.wx-time-option').forEach(option=>{const selected=option.dataset.time===next;option.classList.toggle('wx-selected',selected);option.setAttribute('aria-pressed',String(selected))});updateScene();if(qaOpen)qaRender();}
       const themeOptions=[...section.querySelectorAll('.wx-theme-option')];themeOptions.forEach(option=>{option.querySelector('[data-theme-label]').textContent=themeNames[language][option.dataset.theme];option.addEventListener('click',()=>switchTheme(option.dataset.theme));option.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTheme(option.dataset.theme)}})});
       section.querySelectorAll('.wx-time-option').forEach(option=>{option.addEventListener('click',()=>switchTimeMode(option.dataset.time));option.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTimeMode(option.dataset.time)}})});
-      window.addEventListener('keydown',event=>{if(guideSection.hidden||/INPUT|TEXTAREA/.test(event.target.tagName||''))return;if(event.key.toLowerCase()==='w'&&!event.repeat){event.preventDefault();const modes=['day','evening','rain'];switchTimeMode(modes[(modes.indexOf(timeMode)+1)%modes.length]);return}if(memoryMode&&event.key.toLowerCase()==='d')return;if(event.key.toLowerCase()==='d'&&!event.repeat){event.preventDefault();debugText=!debugText;svg.classList.toggle('wx-debug-text',debugText);drawDebugTextFrames();return}if(event.key.toLowerCase()!=='t')return;event.preventDefault();const index=['heritage','food','photo'].indexOf(theme);switchTheme(['heritage','food','photo'][(index+1)%3])});
+      window.addEventListener('keydown',event=>{if(event.ctrlKey||event.metaKey||event.altKey||memoryMode||guideSection.hidden||/SELECT|INPUT|TEXTAREA/.test(event.target.tagName||''))return;if(event.key.toLowerCase()==='w'&&!event.repeat){event.preventDefault();const modes=['day','evening','rain'];switchTimeMode(modes[(modes.indexOf(timeMode)+1)%modes.length]);return}if(memoryMode&&event.key.toLowerCase()==='d')return;if(event.key.toLowerCase()==='d'&&!event.repeat){event.preventDefault();debugText=!debugText;svg.classList.toggle('wx-debug-text',debugText);drawDebugTextFrames();return}if(event.key.toLowerCase()!=='t')return;event.preventDefault();const index=['heritage','food','photo'].indexOf(theme);switchTheme(['heritage','food','photo'][(index+1)%3])});
       section.querySelector('#wx-language').addEventListener('click',()=>{menuOpen=!menuOpen;setFade(section.querySelector('#wx-language-menu'),menuOpen);section.querySelector('#wx-language-menu').setAttribute('aria-hidden',menuOpen?'false':'true')});
-      section.querySelector('#wx-language').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();section.querySelector('#wx-language').click()}});
+      section.querySelector('#wx-language').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();section.querySelector('#wx-language').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
       section.querySelectorAll('.wx-lang-option').forEach(option=>{option.addEventListener('click',event=>{event.stopPropagation();chooseLanguage(option.dataset.wxLang)});option.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();chooseLanguage(option.dataset.wxLang)}})});
       guideSection.addEventListener('wx-guide-exit',restartRoute);
-      filterSpots();updateScene();document.querySelector('#wx-guide-back').addEventListener('click',event=>{if(memoryMode){event.preventDefault();event.stopImmediatePropagation();restartRoute()}},true);
+      filterSpots();updateScene();
     })();
   </script>
 <script>
-document.querySelectorAll('#wx-mobile-tiles .wx-window[data-window]').forEach(group=>{const hit=document.createElementNS('http://www.w3.org/2000/svg','rect');hit.setAttribute('x','68');hit.setAttribute('y','78');hit.setAttribute('width','624');hit.setAttribute('height','494');hit.setAttribute('fill','transparent');hit.setAttribute('pointer-events','all');hit.setAttribute('class','wx-hit');group.appendChild(hit)});
+
 </script>
 <dialog id="wx-project-book" aria-label="窗知簡報">
   <form method="dialog" class="wx-pdf-controls wx-book-header">
-    <span class="wx-book-instruction">拖曳左右頁角翻頁</span><button autofocus>關閉 ✕</button>
+    <button class="window-return" autofocus>← 回到車窗</button><span class="wx-book-instruction">拖曳左右頁角翻頁</span>
   </form>
   <div class="wx-book-stage"><div class="wx-book-sheet">
     <div data-book-page class="wx-book-face"><img src="assets/window-2-pdf/page-01.jpg" alt="窗知簡報，第 1 頁" draggable="false"></div>
@@ -1791,7 +1942,27 @@ document.querySelectorAll('#wx-mobile-tiles .wx-window[data-window]').forEach(gr
     speak.textContent = t().speak;
     speak.setAttribute('aria-pressed', 'false');
   }
+  const favorites=panel.querySelector('#favorites'),heart=panel.querySelector('#open-favorites');
+  const preview=panel.querySelector('.wx-trip-preview'),fold=panel.querySelector('#fold-place');
+  function expandPlace(expanded){
+    preview.classList.toggle('folded',!expanded);
+    fold.textContent=expanded?'−':'+';
+    fold.setAttribute('aria-expanded',String(expanded));
+    fold.setAttribute('aria-label',expanded?'收合景點介紹':'展開景點介紹');
+  }
+  function showFavorites(open){
+    favorites.hidden=!open;
+    heart.setAttribute('aria-expanded',String(open));
+    if(open)renderSaved();
+  }
+  heart.onclick=()=>showFavorites(favorites.hidden);
+  panel.querySelector('#close-favorites').onclick=()=>showFavorites(false);
+  fold.onclick=()=>{
+    if(reviewing){reviewing=null;lastCard='';render();return}
+    expandPlace(preview.classList.contains('folded'));
+  };
   function renderSaved() {
+    heart.querySelector('b').textContent=saved.length;
     list.replaceChildren();
     panel.querySelector('[data-trip-empty]').hidden = saved.length > 0;
     for (const id of saved) {
@@ -1800,7 +1971,7 @@ document.querySelectorAll('#wx-mobile-tiles .wx-window[data-window]').forEach(gr
       button.type = 'button';
       button.textContent = item.text[language][0];
       button.addEventListener('click', () => {
-        reviewing = item;
+        reviewing = item;showFavorites(false);
         lastCard = '';
         render();
         renderSaved();
@@ -1818,6 +1989,7 @@ document.querySelectorAll('#wx-mobile-tiles .wx-window[data-window]').forEach(gr
   function render() {
     const live = experience.classList.contains('wx-live-video');
     const mode = live ? 'video' : 'illustration';
+    if(experience.classList.contains('wx-memory-mode')){showFavorites(false);reviewing=null;stopSpeech();return}
     if (mode !== lastMode) { reviewing = null; lastMode = mode; }
     const timeline = Math.max(0, Number(progressLine.getAttribute('width')) / 640 * 30);
     const time = live ? video.currentTime : timeline;
@@ -1831,11 +2003,13 @@ document.querySelectorAll('#wx-mobile-tiles .wx-window[data-window]').forEach(gr
     const percent = Math.min(100, Math.max(0, live ? (duration > 0 ? time / duration * 100 : 0) : time / 30 * 100));
     meter.setAttribute('aria-valuenow', String(Math.round(percent)));
     meter.firstElementChild.style.width = percent + '%';
-    panel.querySelector('[data-trip-distance]').textContent = live ? t().video : t().remaining + ' ' + Math.max(0, Math.round(136 - (time <= 20 ? 8*time : 160))) + ' ' + t().meters;
+    panel.querySelector('[data-trip-distance]').textContent = live ? t().video : t().remaining + ' ' + (document.getElementById('wx-status').dataset.remaining ?? 184) + ' ' + t().meters;
     const key = language + ':' + selected?.id + ':' + stage;
     if (key !== lastCard) {
       stopSpeech();
       feedback.textContent = '';
+      expandPlace(Boolean(reviewing||current||upcoming));
+      if(reviewing){fold.textContent='×';fold.setAttribute('aria-label',t().review)}
       phase.textContent = t()[stage];
       name.textContent = selected ? selected.text[language][0] : t().ready;
       description.textContent = selected ? selected.text[language][1] : t().intro;
@@ -1893,7 +2067,7 @@ document.querySelectorAll('#wx-mobile-tiles .wx-window[data-window]').forEach(gr
   video.addEventListener('timeupdate', render);
   video.addEventListener('loadedmetadata', render);
   document.getElementById('wx-guide-section').addEventListener('wx-guide-exit', () => {
-    reviewing = null;
+    reviewing = null;showFavorites(false);
     stopSpeech();
     lastCard = '';
     renderSaved();
@@ -1902,7 +2076,7 @@ document.querySelectorAll('#wx-mobile-tiles .wx-window[data-window]').forEach(gr
   window.addEventListener('pagehide', stopSpeech);
   panel.addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
-    const controls = Array.from(panel.querySelectorAll('button:not(:disabled)'));
+    const controls = Array.from(panel.querySelectorAll('button:not(:disabled)')).filter(button=>button.getClientRects().length);
     const index = controls.indexOf(document.activeElement);
     if (index < 0) return;
     event.preventDefault();

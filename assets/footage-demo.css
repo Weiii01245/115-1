@@ -154,3 +154,13 @@ body:fullscreen { overflow: auto; background: #0b130e; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.scene:has(.start-screen:not([hidden]),.end-screen:not([hidden])) :is(.scene-caption,.source-clock) {visibility:hidden}
+.chapters span,.route-list small,.saved-count,.route-link,.source-clock {font-size:13px;white-space:normal;line-height:1.5}
+.source-clock {background:#09180e;padding:3px 7px;border-radius:4px}
+@media(max-width:560px){
+  .chapters strong,.player-controls button {font-size:14px}
+  .chapters span,.start-screen p,.start-screen .eyebrow,.scene-caption > span:first-child {font-size:12px}
+  .scene {min-height:220px}
+  .start-screen,.end-screen {overflow:auto;background:#07110ec9}
+}
+@media(max-width:560px){.brand {font-size:16px}.brand span {display:none}}
